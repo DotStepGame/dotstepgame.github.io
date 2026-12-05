@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="fr" data-hand="right" data-clue-style="ribbon" data-colored-ribbon="false">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1220">
+  <meta name="description" content="DotStep, un jeu de logique en couleurs. Compare les photos et retrouve chaque déplacement.">
+  <title>DotStep</title>
+  <link rel="alternate" hreflang="fr" href="./"><link rel="alternate" hreflang="en" href="en/">
+  <link rel="icon" type="image/png" href="./assets/ecc98caed8/icon.png">
+  <link rel="stylesheet" href="./assets/ecc98caed8/styles.css">
+  <link rel="stylesheet" href="./assets/ecc98caed8/signature.css">
+  <script type="module" src="./assets/ecc98caed8/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="DotStep, accueil">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>Dot<span class="brand-accent">Step</span></span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="./#mondes">Tableaux</a>
+        <button class="button button-outline" id="open-settings" type="button" aria-haspopup="dialog">Réglages</button>
+        <button class="button button-outline" id="open-rules" type="button" aria-haspopup="dialog">Règles</button>
+      </nav>
+    </div>
+  </header>
+  
+<main class="page home" data-home>
+  <div class="welcome">
+    <section class="intro" aria-labelledby="intro-title">
+      <p class="tagline" lang="en">One step. One line. One column. One colour.</p>
+      <h1 id="intro-title">Chaque couleur<br> a bougé<span>.</span></h1>
+      <p class="intro-copy">Compare les clichés et retrouve les cases manquantes, un pas à la fois.</p>
+      <div class="intro-actions">
+        <a class="button button-primary" data-start href="./jouer/tutoriel/">Commencer le tutoriel</a>
+        <a class="button button-outline" href="#mondes">Voir les tableaux</a>
+      </div>
+    </section>
+    <section class="panel lesson-panel" id="apprendre" aria-labelledby="lessons-title">
+      <header class="section-heading">
+        <h2 id="lessons-title">Apprendre à jouer</h2>
+        <span class="progress-label" data-lesson-progress>0/3 résolus</span>
+      </header>
+      <ol class="level-list lesson-list"><li><a class="level-card" data-level-link="tutoriel" href="./jouer/tutoriel/">
+    <span class="lesson-number" aria-label="Étape 1">1</span>
+    <span class="level-caption">
+      <strong>Les cases manquantes</strong>
+      <span>Placer un jeton · 4 × 4 · 2 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="un-pas" href="./jouer/un-pas/">
+    <span class="lesson-number" aria-label="Étape 2">2</span>
+    <span class="level-caption">
+      <strong>Un pas à la fois</strong>
+      <span>Suivre un déplacement · 4 × 4 · 2 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="trois-cliches" href="./jouer/trois-cliches/">
+    <span class="lesson-number" aria-label="Étape 3">3</span>
+    <span class="level-caption">
+      <strong>Entre deux clichés</strong>
+      <span>Garder des hypothèses · 4 × 4 · 3 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li></ol>
+    </section>
+  </div>
+  <section class="worlds" id="mondes" aria-labelledby="worlds-title">
+    <header class="section-heading">
+      <h2 id="worlds-title">Les mondes</h2>
+      <span class="progress-label" data-world-progress>0/42 résolus</span>
+    </header>
+    <div class="world-grid">
+      <section class="panel world-panel" id="rebonds" aria-labelledby="world-rebonds">
+          <header><h3 id="world-rebonds">Les rebonds</h3><p>Deux clichés pour reconstituer un déplacement. Les grilles passent de quatre à six couleurs.</p></header>
+          <ol class="level-list"><li><a class="level-card" data-level-link="premier-tirage" href="./jouer/premier-tirage/">
+    
+    <span class="level-caption">
+      <strong>Premier tirage</strong>
+      <span>Facile · 4 × 4 · 2 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="pas-de-cote" href="./jouer/pas-de-cote/">
+    
+    <span class="level-caption">
+      <strong>Pas de côté</strong>
+      <span>Facile · 4 × 4 · 2 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="contrejour" href="./jouer/contrejour/">
+    
+    <span class="level-caption">
+      <strong>Contrejour</strong>
+      <span>Intermédiaire · 6 × 6 · 2 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li></ol>
+        </section><section class="panel world-panel" id="rafale" aria-labelledby="world-rafale">
+          <header><h3 id="world-rafale">En rafale</h3><p>Trois clichés à comparer. Chaque jeton de la photo centrale doit être à un pas des deux autres.</p></header>
+          <ol class="level-list"><li><a class="level-card" data-level-link="le-file" href="./jouer/le-file/">
+    
+    <span class="level-caption">
+      <strong>Le filé</strong>
+      <span>Intermédiaire · 6 × 6 · 3 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="trois-temps" href="./jouer/trois-temps/">
+    
+    <span class="level-caption">
+      <strong>Trois temps</strong>
+      <span>Difficile · 6 × 6 · 3 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="dernier-flash" href="./jouer/dernier-flash/">
+    
+    <span class="level-caption">
+      <strong>Dernier flash</strong>
+      <span>Expert · 6 × 6 · 3 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li></ol>
+        </section><section class="panel world-panel world-panel-wide" id="transit" aria-labelledby="world-transit">
+          <header><h3 id="world-transit">Transit de nuit</h3><p>Suis les trajectoires dans la palette, repère les cases occupées et retrouve la photo illisible.</p></header>
+          <ol class="level-list" style="--level-rows: 3"><li><a class="level-card" data-level-link="correspondance" href="./jouer/correspondance/">
+    
+    <span class="level-caption">
+      <strong>Dernière correspondance</strong>
+      <span>Expert · 8 × 8 · 3 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="ombres" href="./jouer/ombres/">
+    
+    <span class="level-caption">
+      <strong>Les ombres du quai</strong>
+      <span>Expert · 8 × 8 · 3 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="cameras" href="./jouer/cameras/">
+    
+    <span class="level-caption">
+      <strong>Caméras croisées</strong>
+      <span>Expert · 8 × 8 · 3 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="feux-du-quai" href="./jouer/feux-du-quai/">
+    
+    <span class="level-caption">
+      <strong>Les feux du quai</strong>
+      <span>Expert · 8 × 8 · 3 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="badge-dans-la-foule" href="./jouer/badge-dans-la-foule/">
+    
+    <span class="level-caption">
+      <strong>Un badge dans la foule</strong>
+      <span>Expert · 8 × 8 · 3 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="cliche-fantome" href="./jouer/cliche-fantome/">
+    
+    <span class="level-caption">
+      <strong>Cliché fantôme</strong>
+      <span>Expert · 6 × 6 · 4 photos · 1 illisible</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li></ol>
+        </section><section class="panel world-panel" id="ancres" aria-labelledby="world-ancres">
+          <header><h3 id="world-ancres">Points d’ancrage</h3><p>Déduis quels jetons gardent leur case d’un cliché au suivant.</p></header>
+          <ol class="level-list"><li><a class="level-card" data-level-link="temps-d-arret" href="./jouer/temps-d-arret/">
+    
+    <span class="level-caption">
+      <strong>Un temps d’arrêt</strong>
+      <span>Facile · 4 × 4 · 2 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="points-fixes" href="./jouer/points-fixes/">
+    
+    <span class="level-caption">
+      <strong>Points fixes</strong>
+      <span>Intermédiaire · 6 × 6 · 2 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="lignes-d-attache" href="./jouer/lignes-d-attache/">
+    
+    <span class="level-caption">
+      <strong>Lignes d’attache</strong>
+      <span>Difficile · 6 × 6 · 3 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li></ol>
+        </section><section class="panel world-panel" id="portails" aria-labelledby="world-portails">
+          <header><h3 id="world-portails">Passages</h3><p>Reconstitue les trajets à travers un, deux puis trois portails.</p></header>
+          <ol class="level-list"><li><a class="level-card" data-level-link="seuil" href="./jouer/seuil/">
+    
+    <span class="level-caption">
+      <strong>Le seuil</strong>
+      <span>Expert · 8 × 8 · 3 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="bifurcation" href="./jouer/bifurcation/">
+    
+    <span class="level-caption">
+      <strong>Bifurcation</strong>
+      <span>Expert · 8 × 8 · 3 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="relais-croises" href="./jouer/relais-croises/">
+    
+    <span class="level-caption">
+      <strong>Relais croisés</strong>
+      <span>Expert · 8 × 8 · 3 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li></ol>
+        </section><section class="panel world-panel world-panel-wide" id="confluences" aria-labelledby="world-confluences">
+          <header><h3 id="world-confluences">Confluences</h3><p>Croise les trajectoires, les ancres, les portails et les badges. Deux séries ont un cliché illisible.</p></header>
+          <ol class="level-list" style="--level-rows: 3"><li><a class="level-card" data-level-link="bords-croises" href="./jouer/bords-croises/">
+    
+    <span class="level-caption">
+      <strong>Bords croisés</strong>
+      <span>Expert · 6 × 6 · 3 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="a-contretemps" href="./jouer/a-contretemps/">
+    
+    <span class="level-caption">
+      <strong>À contretemps</strong>
+      <span>Expert · 8 × 8 · 3 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="angles-morts" href="./jouer/angles-morts/">
+    
+    <span class="level-caption">
+      <strong>Angles morts</strong>
+      <span>Expert · 8 × 8 · 3 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="coupure" href="./jouer/coupure/">
+    
+    <span class="level-caption">
+      <strong>Coupure</strong>
+      <span>Expert · 6 × 6 · 4 photos · 1 illisible</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="contre-courant" href="./jouer/contre-courant/">
+    
+    <span class="level-caption">
+      <strong>Contre-courant</strong>
+      <span>Expert · 8 × 8 · 4 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="derniere-image" href="./jouer/derniere-image/">
+    
+    <span class="level-caption">
+      <strong>Dernière image</strong>
+      <span>Expert · 6 × 6 · 4 photos · 1 illisible</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li></ol>
+        </section><section class="panel world-panel" id="ligne-de-feu" aria-labelledby="world-ligne-de-feu">
+          <header><h3 id="world-ligne-de-feu">Ligne de feu</h3><p>Une case en feu doit rester vide au cliché suivant. Combine le feu avec les ancres, les portails et un cliché illisible.</p></header>
+          <ol class="level-list"><li><a class="level-card" data-level-link="point-chaud" href="./jouer/point-chaud/">
+    
+    <span class="level-caption">
+      <strong>Point chaud</strong>
+      <span>Difficile · 6 × 6 · 3 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="contre-feu" href="./jouer/contre-feu/">
+    
+    <span class="level-caption">
+      <strong>Contre-feu</strong>
+      <span>Expert · 8 × 8 · 3 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="derniere-braise" href="./jouer/derniere-braise/">
+    
+    <span class="level-caption">
+      <strong>Dernière braise</strong>
+      <span>Expert · 8 × 8 · 4 photos · 1 illisible</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li></ol>
+        </section><section class="panel world-panel" id="lignes-de-fracture" aria-labelledby="world-lignes-de-fracture">
+          <header><h3 id="world-lignes-de-fracture">Lignes de fracture</h3><p>Suis les cases fissurées sur trois clichés. Une fois qu’un jeton les a occupées, elles restent vides jusqu’à la fin de la série.</p></header>
+          <ol class="level-list"><li><a class="level-card" data-level-link="premiere-fissure" href="./jouer/premiere-fissure/">
+    
+    <span class="level-caption">
+      <strong>Première fissure</strong>
+      <span>Difficile · 6 × 6 · 3 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="sous-tension" href="./jouer/sous-tension/">
+    
+    <span class="level-caption">
+      <strong>Sous tension</strong>
+      <span>Expert · 8 × 8 · 3 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="replique" href="./jouer/replique/">
+    
+    <span class="level-caption">
+      <strong>Réplique</strong>
+      <span>Expert · 8 × 8 · 3 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li></ol>
+        </section><section class="panel world-panel world-panel-wide" id="chambre-noire" aria-labelledby="world-chambre-noire">
+          <header><h3 id="world-chambre-noire">Pause photo</h3><p>Deux ou trois clichés à comparer à ton rythme, avec quelques indices de présence ou de déplacement.</p></header>
+          <ol class="level-list" style="--level-rows: 3"><li><a class="level-card" data-level-link="plan-rapproche" href="./jouer/plan-rapproche/">
+    
+    <span class="level-caption">
+      <strong>Plan rapproché</strong>
+      <span>Facile · 4 × 4 · 3 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="double-exposition" href="./jouer/double-exposition/">
+    
+    <span class="level-caption">
+      <strong>Double exposition</strong>
+      <span>Facile · 6 × 6 · 2 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="sur-le-negatif" href="./jouer/sur-le-negatif/">
+    
+    <span class="level-caption">
+      <strong>Sur le négatif</strong>
+      <span>Facile · 6 × 6 · 2 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="grain-fin" href="./jouer/grain-fin/">
+    
+    <span class="level-caption">
+      <strong>Grain fin</strong>
+      <span>Intermédiaire · 8 × 8 · 2 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="trainee-de-lumiere" href="./jouer/trainee-de-lumiere/">
+    
+    <span class="level-caption">
+      <strong>Traînée de lumière</strong>
+      <span>Intermédiaire · 6 × 6 · 3 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="dernier-tirage" href="./jouer/dernier-tirage/">
+    
+    <span class="level-caption">
+      <strong>Dernier tirage</strong>
+      <span>Intermédiaire · 8 × 8 · 3 photos</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li></ol>
+        </section><section class="panel world-panel world-panel-wide" id="failles-ouvertes" aria-labelledby="world-failles-ouvertes">
+          <header><h3 id="world-failles-ouvertes">Failles ouvertes</h3><p>Des cases fissurées et plus de place que de jetons. Déduis quelles rangées et colonnes restent vides sur chaque cliché.</p></header>
+          <ol class="level-list" style="--level-rows: 3"><li><a class="level-card" data-level-link="premier-ecart" href="./jouer/premier-ecart/">
+    
+    <span class="level-caption">
+      <strong>Premier écart</strong>
+      <span>Intermédiaire · 5 × 4 · 3 photos · 4 jetons</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="sol-ajoure" href="./jouer/sol-ajoure/">
+    
+    <span class="level-caption">
+      <strong>Sol ajouré</strong>
+      <span>Intermédiaire · 5 × 5 · 3 photos · 4 jetons</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="appuis-precaires" href="./jouer/appuis-precaires/">
+    
+    <span class="level-caption">
+      <strong>Appuis précaires</strong>
+      <span>Difficile · 6 × 5 · 3 photos · 5 jetons</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="porte-a-faux" href="./jouer/porte-a-faux/">
+    
+    <span class="level-caption">
+      <strong>En porte-à-faux</strong>
+      <span>Expert · 6 × 7 · 3 photos · 5 jetons</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="ligne-de-rupture" href="./jouer/ligne-de-rupture/">
+    
+    <span class="level-caption">
+      <strong>Ligne de rupture</strong>
+      <span>Expert · 8 × 7 · 3 photos · 6 jetons</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li><li><a class="level-card" data-level-link="effondrement" href="./jouer/effondrement/">
+    
+    <span class="level-caption">
+      <strong>Effondrement</strong>
+      <span>Expert · 8 × 8 · 3 photos · 7 jetons</span>
+    </span>
+    <span class="level-action">Jouer</span>
+  </a></li></ol>
+        </section>
+    </div>
+  </section>
+  <p class="save-note" data-storage-note>La progression se conserve dans ce navigateur.</p>
+</main>
+  <footer class="page site-footer">
+    <a class="vibe-credit" href="mailto:lemer.guillaume@outlook.fr" lang="fr">
+      <span class="vibe-credit__sparkles" aria-hidden="true"><span></span></span>
+      <span class="vibe-credit__label">Vibe codé par <strong>Guillaume Le Mer</strong></span>
+    </a>
+  </footer>
+  <dialog id="rules-dialog" aria-labelledby="rules-title">
+    <div class="dialog-body">
+      <header class="dialog-heading">
+        <h2 id="rules-title">Comment jouer</h2>
+        <form method="dialog"><button class="close-button" aria-label="Fermer les règles">×</button></form>
+      </header>
+      <ol class="rules-list"><li>Sur chaque photo, place chaque couleur une fois. Une rangée ou une colonne peut contenir au plus un jeton. Certaines restent vides sur les grilles plus grandes. Un ruban, un fond coloré ou les deux signalent les jetons déjà placés.</li><li>Entre deux photos, chaque couleur bouge d’une case, horizontalement ou verticalement.</li><li>Choisis une couleur et clique sur une case pour l’ajouter. Clique de nouveau pour la retirer. Une même case peut accueillir plusieurs hypothèses.</li><li>Le bouton Vérifier s’active lorsque chaque couleur apparaît une fois par photo, avec au plus un jeton par rangée et par colonne.</li><li>Certains tableaux ajoutent des indices, des mécaniques ou des règles particulières. Ces éléments sont signalés sous les grilles pendant la partie.</li></ol>
+      <form class="dialog-footer" method="dialog"><button class="button button-primary">Fermer</button></form>
+    </div>
+  </dialog>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-body">
+      <header class="dialog-heading">
+        <h2 id="settings-title">Réglages</h2>
+        <form method="dialog"><button class="close-button" aria-label="Fermer les réglages">×</button></form>
+      </header>
+      <fieldset class="settings-group">
+      <legend>Main de jeu</legend>
+      <p>En portrait sur mobile, les grilles sont à droite en mode droitier et à gauche en mode gaucher.</p>
+      <div class="settings-options">
+        <label class="settings-choice"><input type="radio" name="hand" value="right" checked> Droitier</label>
+        <label class="settings-choice"><input type="radio" name="hand" value="left"> Gaucher</label>
+      </div>
+    </fieldset>
+    <fieldset class="settings-group">
+      <legend>Jetons déjà placés</legend>
+      <div class="settings-options clue-options">
+        <label class="settings-choice">
+          <input type="radio" name="clue-style" value="ribbon" checked>
+          <span class="clue-sample" data-clue-style="ribbon" aria-hidden="true"><span class="token" data-color="menthe"><i></i></span></span>
+          <span>Ruban</span>
+        </label><label class="settings-choice">
+          <input type="radio" name="clue-style" value="black">
+          <span class="clue-sample" data-clue-style="black" aria-hidden="true"><span class="token" data-color="menthe"><i></i></span></span>
+          <span>Noir</span>
+        </label><label class="settings-choice">
+          <input type="radio" name="clue-style" value="gray">
+          <span class="clue-sample" data-clue-style="gray" aria-hidden="true"><span class="token" data-color="menthe"><i></i></span></span>
+          <span>Gris</span>
+        </label><label class="settings-choice">
+          <input type="radio" name="clue-style" value="gold">
+          <span class="clue-sample" data-clue-style="gold" aria-hidden="true"><span class="token" data-color="menthe"><i></i></span></span>
+          <span>Or</span>
+        </label>
+      </div>
+      <label class="settings-choice ribbon-option">
+        <input type="checkbox" name="colored-ribbon"> Ruban sur les fonds colorés
+      </label>
+    </fieldset>
+    <section class="settings-group" aria-labelledby="language-title">
+      <h3 id="language-title">Langue</h3>
+      <div class="settings-options">
+        <a class="settings-choice" data-language="fr" href="./" lang="fr" hreflang="fr" aria-current="true">Français</a><a class="settings-choice" data-language="en" href="en/" lang="en" hreflang="en">English</a>
+      </div>
+    </section>
+      <form class="dialog-footer" method="dialog"><button class="button button-primary">Fermer</button></form>
+    </div>
+  </dialog>
+</body>
+</html>
