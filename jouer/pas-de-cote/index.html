@@ -1,16 +1,28 @@
 <!doctype html>
-<html lang="fr" data-hand="right" data-clue-style="ribbon" data-colored-ribbon="false" data-clear-color-shortcut="false">
+<html lang="fr" data-hand="right" data-token-display="shapes" data-clue-style="ribbon" data-colored-ribbon="false" data-clear-color-shortcut="false">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f1220">
-  <meta name="description" content="DotStep, un jeu de logique en couleurs. Compare les photos et retrouve chaque déplacement.">
+  <meta name="description" content="Pas de côté · Les rebonds · DotStep. 4 × 4 · 2 photos. Retrouve les positions des jetons grâce aux déplacements et aux indices.">
   <title>Pas de côté · DotStep</title>
-  <link rel="alternate" hreflang="fr" href="./"><link rel="alternate" hreflang="en" href="../../en/jouer/pas-de-cote/">
-  <link rel="icon" type="image/png" href="../../assets/6bcde0b6d4/icon.png">
-  <link rel="stylesheet" href="../../assets/6bcde0b6d4/styles.css">
-  <link rel="stylesheet" href="../../assets/6bcde0b6d4/signature.css">
-  <script type="module" src="../../assets/6bcde0b6d4/app.js"></script>
+  <link rel="canonical" href="https://dotstepgame.github.io/jouer/pas-de-cote/">
+  <link rel="alternate" hreflang="fr" href="https://dotstepgame.github.io/jouer/pas-de-cote/"><link rel="alternate" hreflang="en" href="https://dotstepgame.github.io/en/jouer/pas-de-cote/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DotStep">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://dotstepgame.github.io/jouer/pas-de-cote/">
+  <meta property="og:title" content="Pas de côté · DotStep">
+  <meta property="og:description" content="Pas de côté · Les rebonds · DotStep. 4 × 4 · 2 photos. Retrouve les positions des jetons grâce aux déplacements et aux indices.">
+  <meta property="og:image" content="https://dotstepgame.github.io/dotstep-partage.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DotStep avec trois petites grilles qui montrent le déplacement des jetons.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../../assets/29010860f9/icon.png">
+  <link rel="stylesheet" href="../../assets/29010860f9/styles.css">
+  <link rel="stylesheet" href="../../assets/29010860f9/signature.css">
+  <script type="module" src="../../assets/29010860f9/app.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -21,11 +33,15 @@
       </a>
       <nav aria-label="Navigation principale">
         <a href="../../#mondes">Tableaux</a>
-        <button class="button button-outline nav-button" id="open-settings" type="button" aria-haspopup="dialog">
-          <span class="nav-icon nav-nut" aria-hidden="true"></span>Réglages
+        <button class="button button-outline nav-button achievement-nav" id="open-achievements" type="button" aria-haspopup="dialog" aria-label="Succès">
+          <span class="nav-icon achievement-icon" style="--badge-icon:16" aria-hidden="true"></span>
+          <span class="achievement-nav-label">Succès</span>
         </button>
-        <button class="button button-outline nav-button" id="open-rules" type="button" aria-haspopup="dialog">
-          <span class="nav-icon nav-book" aria-hidden="true"></span>Règles
+        <button class="button button-outline nav-button" id="open-settings" type="button" aria-haspopup="dialog" aria-label="Réglages">
+          <span class="nav-icon nav-nut" aria-hidden="true"></span><span class="nav-button-label">Réglages</span>
+        </button>
+        <button class="button button-outline nav-button" id="open-rules" type="button" aria-haspopup="dialog" aria-label="Règles">
+          <span class="nav-icon nav-book" aria-hidden="true"></span><span class="nav-button-label">Règles</span>
         </button>
       </nav>
     </div>
@@ -40,7 +56,7 @@
     </div>
     <span class="game-format">4 × 4 · 2 photos</span>
   </header>
-  <p data-loading class="loading">Chargement du tableau…</p>
+  <p data-loading class="loading">Chargement du niveau…</p>
   <noscript><p class="loading">Active JavaScript dans ton navigateur pour jouer.</p></noscript>
   <div class="solution-bar" data-solution-bar hidden>
     <strong>Solution</strong>
@@ -52,18 +68,31 @@
         <div class="shots" data-shots data-count="2" style="--shots: 2; --board-columns: 4; --board-rows: 4"></div>
       </section>
       <section class="panel control-panel" aria-label="Commandes de jeu">
-        <h2>Tes jetons</h2>
-        <p class="control-copy">Choisis une couleur puis clique sur une case. Reclique pour la retirer.</p>
-        <div class="palette" data-palette role="group" aria-label="Jetons et annotations"></div>
-        <div class="edit-actions">
-          <button class="text-button" type="button" data-undo title="Annuler (Ctrl + Z ou ⌘ + Z)" disabled>Annuler</button>
-          <button class="text-button" type="button" data-reset>Recommencer</button>
+        <div class="control-tools">
+          <h2>Tes jetons</h2>
+          <p class="control-copy">Choisis une couleur puis clique sur une case. Reclique pour la retirer.</p>
+          <div class="trajectory-options">
+            <label class="trajectory-toggle"><input type="checkbox" data-highlight-tokens> <span>Surbrillance des jetons</span></label>
+            <label class="trajectory-toggle"><input type="checkbox" data-trajectory> <span>Afficher la trajectoire</span></label>
+            
+          </div>
+          
+          <div class="palette" data-palette role="group" aria-label="Jetons et annotations"></div>
+          <div class="edit-actions">
+            <button class="text-button" type="button" data-undo title="Annuler (Ctrl + Z ou ⌘ + Z)" disabled>Annuler</button>
+            <button class="text-button" type="button" data-reset>Recommencer</button>
+          </div>
         </div>
         <div class="validation">
+          <div class="victory" data-victory hidden>
+            <p class="victory-title"><span aria-hidden="true">✓</span> <strong>Niveau résolu !</strong></p>
+            <p class="victory-next-title">À suivre · Contrejour</p>
+            <p class="victory-achievement" data-unlock-note role="status" hidden></p>
+          </div>
           <p data-readiness class="readiness"></p>
           <p data-feedback class="feedback" role="status"></p>
           <button class="button button-verify" type="button" data-verify disabled>Vérifier</button>
-          <a class="button button-primary" href="../../jouer/contrejour/" data-next hidden>Niveau suivant</a>
+          <a class="button victory-next" href="../../jouer/contrejour/" data-next hidden>Niveau suivant <span aria-hidden="true">→</span></a>
           <p class="save-note" data-storage-note hidden>La sauvegarde locale est indisponible dans ce navigateur.</p>
         </div>
       </section>
@@ -83,7 +112,91 @@
         <h2 id="rules-title">Comment jouer</h2>
         <form method="dialog"><button class="close-button" aria-label="Fermer les règles">×</button></form>
       </header>
-      <ol class="rules-list"><li>Sur chaque photo, place chaque couleur une fois. Une rangée ou une colonne peut contenir au plus un jeton. Certaines restent vides sur les grilles plus grandes. Un ruban, un fond coloré ou les deux signalent les jetons déjà placés.</li><li>Entre deux photos, chaque couleur bouge d’une case, horizontalement ou verticalement.</li><li>Choisis une couleur et clique sur une case pour l’ajouter. Clique de nouveau pour la retirer. Une même case peut accueillir plusieurs hypothèses. Place une croix pour marquer une case vide.</li><li>Le bouton Vérifier s’active lorsque chaque couleur apparaît une fois par photo, avec au plus un jeton par rangée et par colonne.</li><li>Certains tableaux ajoutent des indices, des mécaniques ou des règles particulières. Ces éléments sont signalés sous les grilles pendant la partie.</li></ol>
+      <ol class="rules-list"><li>Sur chaque photo, place chaque couleur une fois. Une rangée ou une colonne peut contenir au plus un jeton. Certaines restent vides sur les grilles plus grandes. Un ruban, un fond coloré ou les deux signalent les jetons déjà placés.</li><li>Sauf règle indiquée sous les grilles, chaque couleur bouge d’une case horizontalement ou verticalement entre deux photos.</li><li>Choisis une couleur et clique sur une case pour l’ajouter. Clique de nouveau pour la retirer. Une même case peut accueillir plusieurs hypothèses. Place une croix pour marquer une case vide.</li><li>Le bouton Vérifier s’active lorsque chaque couleur apparaît une fois par photo, avec au plus un jeton par rangée et par colonne.</li><li>Certains niveaux ajoutent des indices, des mécaniques ou des règles particulières. Ces éléments sont signalés sous les grilles pendant la partie.</li></ol>
+    <button class="button button-outline catalog-toggle" type="button" aria-controls="cell-catalog" aria-expanded="false">
+      Catalogue des cases spéciales <span class="catalog-chevron" aria-hidden="true"></span>
+    </button>
+    <ol id="cell-catalog" class="cell-catalog" aria-label="Catalogue des cases spéciales" hidden>
+      <li>
+        <span class="cell catalog-cell" data-marker="occupied" aria-hidden="true"></span>
+        <div><h3>Case occupée</h3><p>Les pointillés indiquent la présence d’un jeton sur ce cliché.</p></div>
+      </li><li>
+        <span class="cell catalog-cell" data-marker="tracer" aria-hidden="true"><span class="tracer-marker">1</span></span>
+        <div><h3>Badges numérotés</h3><p>Un même numéro suit la même couleur d’un cliché à l’autre.</p></div>
+      </li><li>
+        <span class="cell catalog-cell" data-gate="A" data-portal-side="east" aria-hidden="true"><span class="portal-marker" data-gate="A" data-side="east">A</span></span>
+        <div><h3>Portail</h3><p>Le trait coloré indique sur quel bord s’ouvre le portail. Depuis cette case, un jeton peut rejoindre la case de même lettre en un pas.</p></div>
+      </li><li>
+        <span class="cell catalog-cell" data-anchor aria-hidden="true"><span class="feature-marker anchor-marker">⚓︎</span></span>
+        <div><h3>Ancre</h3><p>Un jeton sur une ancre bleue garde sa case au cliché suivant. Une ancre sans pointillés peut rester vide.</p></div>
+      </li><li>
+        <span class="cell catalog-cell" data-fire aria-hidden="true"><span class="feature-marker fire-marker"></span></span>
+        <div><h3>Case en feu</h3><p>La même case doit rester vide au cliché suivant, même si elle est vide sur le cliché où elle brûle.</p></div>
+      </li><li>
+        <span class="cell catalog-cell" data-fragile aria-hidden="true"><span class="feature-marker fragile-marker"></span></span>
+        <div><h3>Case fragile</h3><p>Une case fissurée peut rester vide ou accueillir un jeton sur un seul cliché. Une fois occupée, elle doit rester vide sur tous les suivants, quelle que soit la couleur du jeton.</p></div>
+      </li>
+    </ol>
+      <form class="dialog-footer" method="dialog"><button class="button button-primary">Fermer</button></form>
+    </div>
+  </dialog>
+  <dialog id="achievements-dialog" aria-labelledby="achievements-title">
+    <div class="dialog-body">
+      <header class="dialog-heading">
+        <h2 id="achievements-title">Succès</h2>
+        <form method="dialog"><button class="close-button" aria-label="Fermer la collection">×</button></form>
+      </header>
+      <div class="achievement-overview">
+    <div class="world-counts" aria-live="polite">
+      <p class="world-total" aria-atomic="true">
+    <strong data-collection-level-count>0/60</strong>
+    <span>niveaux résolus</span>
+  </p>
+  <p class="world-total world-total-completed" aria-atomic="true">
+    <strong data-collection-table-count>0/15</strong>
+    <span>tableaux complétés</span>
+  </p>
+    </div>
+    <button class="button button-outline" id="open-progress-share" type="button" aria-haspopup="dialog">
+      Partager
+    </button>
+  </div>
+  <p class="achievement-count" data-achievement-count></p>
+  <div class="achievement-collection" data-achievement-list></div>
+      <form class="dialog-footer" method="dialog"><button class="button button-primary">Fermer</button></form>
+    </div>
+  </dialog>
+  <dialog id="progress-share-dialog" aria-labelledby="progress-share-title">
+    <div class="dialog-body">
+      <header class="dialog-heading">
+        <h2 id="progress-share-title">Partager ma progression</h2>
+        <form method="dialog"><button class="close-button" aria-label="Fermer le partage">×</button></form>
+      </header>
+      <div class="share-layout">
+    <fieldset class="share-formats">
+      <legend>Format de l’image</legend>
+      <div class="share-format-options">
+        <label class="share-format">
+          <input type="radio" name="progress-share-format" value="post" checked>
+          <span><strong>Post carré</strong><small>1080 × 1080</small></span>
+        </label>
+        <label class="share-format">
+          <input type="radio" name="progress-share-format" value="story">
+          <span><strong>Story</strong><small>1080 × 1920</small></span>
+        </label>
+      </div>
+    </fieldset>
+    <div class="share-preview">
+      <canvas data-share-canvas width="1080" height="1080" role="img" aria-label="Aperçu de ma progression sur DotStep"></canvas>
+    </div>
+    <div class="share-actions">
+      <a class="button button-primary" data-share-download aria-disabled="true">Télécharger le PNG</a>
+      <button class="button button-outline" type="button" data-share-native hidden>Partager l’image</button>
+      <button class="button button-outline" type="button" data-share-copy>Copier le texte et le lien</button>
+      <p data-share-status role="status" hidden></p>
+      <textarea data-share-text aria-label="Copier le texte et le lien" readonly hidden></textarea>
+    </div>
+  </div>
       <form class="dialog-footer" method="dialog"><button class="button button-primary">Fermer</button></form>
     </div>
   </dialog>
@@ -93,7 +206,13 @@
         <h2 id="settings-title">Réglages</h2>
         <form method="dialog"><button class="close-button" aria-label="Fermer les réglages">×</button></form>
       </header>
-      <fieldset class="settings-group">
+      <section class="settings-group" aria-labelledby="language-title">
+      <h3 id="language-title">Langue</h3>
+      <div class="settings-options">
+        <a class="settings-choice" data-language="fr" href="./" lang="fr" hreflang="fr" aria-current="true">Français</a><a class="settings-choice" data-language="en" href="../../en/jouer/pas-de-cote/" lang="en" hreflang="en">English</a>
+      </div>
+    </section>
+    <fieldset class="settings-group">
       <legend>Main de jeu</legend>
       <p>En portrait sur mobile, les grilles sont à droite en mode droitier et à gauche en mode gaucher.</p>
       <div class="settings-options">
@@ -102,23 +221,41 @@
       </div>
     </fieldset>
     <fieldset class="settings-group">
+      <legend>Affichage des jetons</legend>
+      <div class="settings-options">
+        <label class="settings-choice">
+          <input type="radio" name="token-display" value="shapes" checked>
+          <span class="token" data-color="violet" data-letter="V" data-token-preview="shapes" aria-hidden="true"><i></i></span>
+          <span>Couleurs et formes</span>
+        </label><label class="settings-choice">
+          <input type="radio" name="token-display" value="mixed">
+          <span class="token" data-color="violet" data-letter="V" data-token-preview="mixed" aria-hidden="true"><i></i></span>
+          <span>Couleurs et lettres</span>
+        </label><label class="settings-choice">
+          <input type="radio" name="token-display" value="letters">
+          <span class="token" data-color="violet" data-letter="V" data-token-preview="letters" aria-hidden="true"><i></i></span>
+          <span>Lettres seules</span>
+        </label>
+      </div>
+    </fieldset>
+    <fieldset class="settings-group">
       <legend>Jetons déjà placés</legend>
       <div class="settings-options clue-options">
         <label class="settings-choice">
           <input type="radio" name="clue-style" value="ribbon" checked>
-          <span class="clue-sample" data-clue-style="ribbon" aria-hidden="true"><span class="token" data-color="menthe"><i></i></span></span>
+          <span class="clue-sample" data-clue-style="ribbon" aria-hidden="true"><span class="token" data-color="menthe" data-letter="M"><i></i></span></span>
           <span>Ruban</span>
         </label><label class="settings-choice">
           <input type="radio" name="clue-style" value="black">
-          <span class="clue-sample" data-clue-style="black" aria-hidden="true"><span class="token" data-color="menthe"><i></i></span></span>
+          <span class="clue-sample" data-clue-style="black" aria-hidden="true"><span class="token" data-color="menthe" data-letter="M"><i></i></span></span>
           <span>Noir</span>
         </label><label class="settings-choice">
           <input type="radio" name="clue-style" value="gray">
-          <span class="clue-sample" data-clue-style="gray" aria-hidden="true"><span class="token" data-color="menthe"><i></i></span></span>
+          <span class="clue-sample" data-clue-style="gray" aria-hidden="true"><span class="token" data-color="menthe" data-letter="M"><i></i></span></span>
           <span>Gris</span>
         </label><label class="settings-choice">
           <input type="radio" name="clue-style" value="gold">
-          <span class="clue-sample" data-clue-style="gold" aria-hidden="true"><span class="token" data-color="menthe"><i></i></span></span>
+          <span class="clue-sample" data-clue-style="gold" aria-hidden="true"><span class="token" data-color="menthe" data-letter="M"><i></i></span></span>
           <span>Or</span>
         </label>
       </div>
@@ -135,15 +272,9 @@
         </label>
       </div>
     </fieldset>
-    <section class="settings-group" aria-labelledby="language-title">
-      <h3 id="language-title">Langue</h3>
-      <div class="settings-options">
-        <a class="settings-choice" data-language="fr" href="./" lang="fr" hreflang="fr" aria-current="true">Français</a><a class="settings-choice" data-language="en" href="../../en/jouer/pas-de-cote/" lang="en" hreflang="en">English</a>
-      </div>
-    </section>
     <section class="settings-group" aria-labelledby="progress-title">
       <h3 id="progress-title">Progression</h3>
-      <p id="reset-progress-help">Maintiens le bouton 3 secondes pour effacer tes tableaux résolus et tes parties en cours sur ce navigateur.</p>
+      <p id="reset-progress-help">Maintiens le bouton 3 secondes pour effacer tes niveaux résolus, tes parties en cours et tes succès sur ce navigateur.</p>
       <button class="button button-outline reset-progress" type="button" data-reset-progress aria-describedby="reset-progress-help">
         <span>Réinitialiser la progression</span>
       </button>

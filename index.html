@@ -1,16 +1,28 @@
 <!doctype html>
-<html lang="fr" data-hand="right" data-clue-style="ribbon" data-colored-ribbon="false" data-clear-color-shortcut="false">
+<html lang="fr" data-hand="right" data-token-display="shapes" data-clue-style="ribbon" data-colored-ribbon="false" data-clear-color-shortcut="false">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f1220">
-  <meta name="description" content="DotStep, un jeu de logique en couleurs. Compare les photos et retrouve chaque déplacement.">
-  <title>DotStep</title>
-  <link rel="alternate" hreflang="fr" href="./"><link rel="alternate" hreflang="en" href="en/">
-  <link rel="icon" type="image/png" href="./assets/6bcde0b6d4/icon.png">
-  <link rel="stylesheet" href="./assets/6bcde0b6d4/styles.css">
-  <link rel="stylesheet" href="./assets/6bcde0b6d4/signature.css">
-  <script type="module" src="./assets/6bcde0b6d4/app.js"></script>
+  <meta name="description" content="Compare les clichés, suis les jetons et complète les cases manquantes. DotStep est un jeu de logique en ligne, avec des grilles du tutoriel au mode expert.">
+  <title>DotStep — Jeu de logique</title>
+  <link rel="canonical" href="https://dotstepgame.github.io/">
+  <link rel="alternate" hreflang="fr" href="https://dotstepgame.github.io/"><link rel="alternate" hreflang="en" href="https://dotstepgame.github.io/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DotStep">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://dotstepgame.github.io/">
+  <meta property="og:title" content="DotStep — Jeu de logique">
+  <meta property="og:description" content="Compare les clichés, suis les jetons et complète les cases manquantes. DotStep est un jeu de logique en ligne, avec des grilles du tutoriel au mode expert.">
+  <meta property="og:image" content="https://dotstepgame.github.io/dotstep-partage.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DotStep avec trois petites grilles qui montrent le déplacement des jetons.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="./assets/29010860f9/icon.png">
+  <link rel="stylesheet" href="./assets/29010860f9/styles.css">
+  <link rel="stylesheet" href="./assets/29010860f9/signature.css">
+  <script type="module" src="./assets/29010860f9/app.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -21,11 +33,15 @@
       </a>
       <nav aria-label="Navigation principale">
         <a href="./#mondes">Tableaux</a>
-        <button class="button button-outline nav-button" id="open-settings" type="button" aria-haspopup="dialog">
-          <span class="nav-icon nav-nut" aria-hidden="true"></span>Réglages
+        <button class="button button-outline nav-button achievement-nav" id="open-achievements" type="button" aria-haspopup="dialog" aria-label="Succès">
+          <span class="nav-icon achievement-icon" style="--badge-icon:16" aria-hidden="true"></span>
+          <span class="achievement-nav-label">Succès</span>
         </button>
-        <button class="button button-outline nav-button" id="open-rules" type="button" aria-haspopup="dialog">
-          <span class="nav-icon nav-book" aria-hidden="true"></span>Règles
+        <button class="button button-outline nav-button" id="open-settings" type="button" aria-haspopup="dialog" aria-label="Réglages">
+          <span class="nav-icon nav-nut" aria-hidden="true"></span><span class="nav-button-label">Réglages</span>
+        </button>
+        <button class="button button-outline nav-button" id="open-rules" type="button" aria-haspopup="dialog" aria-label="Règles">
+          <span class="nav-icon nav-book" aria-hidden="true"></span><span class="nav-button-label">Règles</span>
         </button>
       </nav>
     </div>
@@ -34,12 +50,57 @@
 <main class="page home" data-home>
   <div class="welcome">
     <section class="intro" aria-labelledby="intro-title">
-      <p class="tagline" lang="en">One step. One line. One column. One colour.</p>
+      <p class="tagline">
+        <span class="game-type">Jeu de logique</span>
+        <span lang="en">One step. One line. One column. One colour.</span>
+      </p>
       <h1 id="intro-title">Chaque couleur<br> a bougé<span>.</span></h1>
-      <p class="intro-copy">Compare les clichés et retrouve les cases manquantes, un pas à la fois.</p>
-      <div class="intro-actions">
-        <a class="button button-primary" data-start href="./jouer/tutoriel/">Commencer le tutoriel</a>
+      <p class="intro-copy">Compare les clichés et retrouve les cases manquantes en suivant chaque jeton.</p>
+      <details class="intro-demo" data-demo>
+    <summary class="button button-outline demo-toggle">Voir le principe en images</summary>
+    <figure class="demo-figure">
+      <div class="demo-shots">
+        <div class="demo-shot">
+            <p>Photo 1</p>
+            <div class="board demo-board" role="img" aria-label="Photo 1. Violet B1, Menthe A2, Ambre D3, Corail C4.">
+              <span class="axis"></span><span class="axis">A</span><span class="axis">B</span><span class="axis">C</span><span class="axis">D</span>
+              <span class="axis">1</span>
+            <span class="cell"></span><span class="cell" data-demo-path><span class="token" data-color="violet" data-letter="V"><i></i></span></span><span class="cell"></span><span class="cell"></span><span class="axis">2</span>
+            <span class="cell"><span class="token" data-color="menthe" data-letter="M"><i></i></span></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="axis">3</span>
+            <span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"><span class="token" data-color="ambre" data-letter="A"><i></i></span></span><span class="axis">4</span>
+            <span class="cell"></span><span class="cell"></span><span class="cell"><span class="token" data-color="corail" data-letter="C"><i></i></span></span><span class="cell"></span>
+            </div>
+          </div><div class="demo-shot">
+            <p>Photo 2</p>
+            <div class="board demo-board" role="img" aria-label="Photo 2. Menthe A1, Corail C3, Ambre D4. Jeton violet à retrouver." data-demo-complete-label="Photo 2. Menthe A1, Violet B2, Corail C3, Ambre D4.">
+              <span class="axis"></span><span class="axis">A</span><span class="axis">B</span><span class="axis">C</span><span class="axis">D</span>
+              <span class="axis">1</span>
+            <span class="cell"><span class="token" data-color="menthe" data-letter="M"><i></i></span></span><span class="cell" data-demo-lane></span><span class="cell"></span><span class="cell"></span><span class="axis">2</span>
+            <span class="cell" data-demo-lane></span><span class="cell" data-demo-lane><span class="token" data-color="violet" data-letter="V" id="demo-answer" hidden><i></i></span></span><span class="cell" data-demo-lane></span><span class="cell" data-demo-lane></span><span class="axis">3</span>
+            <span class="cell"></span><span class="cell" data-demo-lane></span><span class="cell"><span class="token" data-color="corail" data-letter="C"><i></i></span></span><span class="cell"></span><span class="axis">4</span>
+            <span class="cell"></span><span class="cell" data-demo-lane></span><span class="cell"></span><span class="cell"><span class="token" data-color="ambre" data-letter="A"><i></i></span></span>
+            </div>
+          </div><div class="demo-shot">
+            <p>Photo 3</p>
+            <div class="board demo-board" role="img" aria-label="Photo 3. Menthe B1, Violet A2, Corail D3, Ambre C4.">
+              <span class="axis"></span><span class="axis">A</span><span class="axis">B</span><span class="axis">C</span><span class="axis">D</span>
+              <span class="axis">1</span>
+            <span class="cell"></span><span class="cell"><span class="token" data-color="menthe" data-letter="M"><i></i></span></span><span class="cell"></span><span class="cell"></span><span class="axis">2</span>
+            <span class="cell" data-demo-path><span class="token" data-color="violet" data-letter="V"><i></i></span></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="axis">3</span>
+            <span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"><span class="token" data-color="corail" data-letter="C"><i></i></span></span><span class="axis">4</span>
+            <span class="cell"></span><span class="cell"></span><span class="cell"><span class="token" data-color="ambre" data-letter="A"><i></i></span></span><span class="cell"></span>
+            </div>
+          </div>
       </div>
+      <figcaption class="demo-caption">
+        <div class="demo-answer-row">
+          <strong data-demo-status role="status">Où est le violet sur la photo 2 ?</strong>
+          <button type="button" class="button button-outline demo-reveal" data-demo-reveal aria-controls="demo-answer" aria-expanded="false">Révéler la case</button>
+        </div>
+        <p>Un pas entre deux clichés. Une fois chaque couleur par cliché, avec au plus un jeton par rangée et par colonne.</p>
+      </figcaption>
+    </figure>
+  </details>
     </section>
     <section class="panel lesson-panel panel-framed panel-tutorial" id="apprendre" aria-labelledby="lessons-title">
       <header class="section-heading lesson-heading">
@@ -57,6 +118,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="tutoriel" href="./jouer/tutoriel/" aria-label="Jouer · Les cases manquantes">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/tutoriel/?solution" aria-label="Voir la solution de Les cases manquantes" title="Voir la solution de Les cases manquantes" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -67,6 +129,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="un-pas" href="./jouer/un-pas/" aria-label="Jouer · Un pas à la fois">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/un-pas/?solution" aria-label="Voir la solution de Un pas à la fois" title="Voir la solution de Un pas à la fois" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -77,6 +140,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="trois-cliches" href="./jouer/trois-cliches/" aria-label="Jouer · Entre deux clichés">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/trois-cliches/?solution" aria-label="Voir la solution de Entre deux clichés" title="Voir la solution de Entre deux clichés" hidden>✓</a>
     </span>
   </li></ol>
@@ -84,19 +148,19 @@
   </div>
   <section class="worlds" id="mondes" aria-labelledby="worlds-title">
     <header class="section-heading worlds-heading">
-      <h2 id="worlds-title">Les mondes</h2>
+      <h2 id="worlds-title">Les tableaux</h2>
       <div class="world-counts" aria-live="polite">
         <p class="world-total" aria-atomic="true">
-          <strong data-level-progress>0/54</strong>
-          <span>niveaux résolus</span>
-        </p>
-        <p class="world-total world-total-completed" aria-atomic="true">
-          <strong data-world-progress>0/14</strong>
-          <span>mondes complétés</span>
-        </p>
+    <strong data-level-progress>0/60</strong>
+    <span>niveaux résolus</span>
+  </p>
+  <p class="world-total world-total-completed" aria-atomic="true">
+    <strong data-world-progress>0/15</strong>
+    <span>tableaux complétés</span>
+  </p>
       </div>
     </header>
-    <div class="world-filters" role="group" aria-label="Filtrer les mondes">
+    <div class="world-filters" role="group" aria-label="Filtrer les tableaux">
       <button class="panel-label world-filter panel-all" type="button" data-world-filter="all" aria-pressed="true">Tout</button><button class="panel-label world-filter panel-classic" type="button" data-world-filter="classic" aria-pressed="false">Classique</button><button class="panel-label world-filter panel-zen" type="button" data-world-filter="zen" aria-pressed="false">Zen</button><button class="panel-label world-filter panel-hardcore" type="button" data-world-filter="hardcore" aria-pressed="false">Hardcore</button><button class="panel-label world-filter panel-bonus" type="button" data-world-filter="bonus" aria-pressed="false">Bonus</button>
     </div>
     <div class="world-grid">
@@ -119,6 +183,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="premier-tirage" href="./jouer/premier-tirage/" aria-label="Jouer · Premier tirage">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/premier-tirage/?solution" aria-label="Voir la solution de Premier tirage" title="Voir la solution de Premier tirage" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -129,6 +194,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="pas-de-cote" href="./jouer/pas-de-cote/" aria-label="Jouer · Pas de côté">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/pas-de-cote/?solution" aria-label="Voir la solution de Pas de côté" title="Voir la solution de Pas de côté" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -139,6 +205,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="contrejour" href="./jouer/contrejour/" aria-label="Jouer · Contrejour">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/contrejour/?solution" aria-label="Voir la solution de Contrejour" title="Voir la solution de Contrejour" hidden>✓</a>
     </span>
   </li></ol>
@@ -161,6 +228,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="le-file" href="./jouer/le-file/" aria-label="Jouer · Le filé">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/le-file/?solution" aria-label="Voir la solution de Le filé" title="Voir la solution de Le filé" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -171,6 +239,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="trois-temps" href="./jouer/trois-temps/" aria-label="Jouer · Trois temps">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/trois-temps/?solution" aria-label="Voir la solution de Trois temps" title="Voir la solution de Trois temps" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -181,17 +250,18 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="dernier-flash" href="./jouer/dernier-flash/" aria-label="Jouer · Dernier flash">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/dernier-flash/?solution" aria-label="Voir la solution de Dernier flash" title="Voir la solution de Dernier flash" hidden>✓</a>
     </span>
   </li></ol>
-        </section><section class="panel world-panel world-panel-wide" id="transit" aria-labelledby="world-transit">
+        </section><section class="panel world-panel world-panel-wide panel-framed panel-classic" id="transit" aria-labelledby="world-transit">
           <header>
             <div class="world-heading">
               <div class="world-title">
                 <h3 id="world-transit">Transit de nuit</h3>
                 <span class="world-progress" data-world-count title="niveaux résolus">0/6</span>
               </div>
-              
+              <span class="panel-label">Classique</span>
             </div>
             <p>Suis les trajectoires dans la palette, repère les cases occupées et retrouve la photo illisible.</p>
           </header>
@@ -203,6 +273,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="correspondance" href="./jouer/correspondance/" aria-label="Jouer · Dernière correspondance">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/correspondance/?solution" aria-label="Voir la solution de Dernière correspondance" title="Voir la solution de Dernière correspondance" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -213,6 +284,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="ombres" href="./jouer/ombres/" aria-label="Jouer · Les ombres du quai">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/ombres/?solution" aria-label="Voir la solution de Les ombres du quai" title="Voir la solution de Les ombres du quai" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -223,6 +295,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="cameras" href="./jouer/cameras/" aria-label="Jouer · Caméras croisées">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/cameras/?solution" aria-label="Voir la solution de Caméras croisées" title="Voir la solution de Caméras croisées" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -233,6 +306,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="feux-du-quai" href="./jouer/feux-du-quai/" aria-label="Jouer · Les feux du quai">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/feux-du-quai/?solution" aria-label="Voir la solution de Les feux du quai" title="Voir la solution de Les feux du quai" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -243,6 +317,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="badge-dans-la-foule" href="./jouer/badge-dans-la-foule/" aria-label="Jouer · Un badge dans la foule">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/badge-dans-la-foule/?solution" aria-label="Voir la solution de Un badge dans la foule" title="Voir la solution de Un badge dans la foule" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -253,6 +328,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="cliche-fantome" href="./jouer/cliche-fantome/" aria-label="Jouer · Cliché fantôme">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/cliche-fantome/?solution" aria-label="Voir la solution de Cliché fantôme" title="Voir la solution de Cliché fantôme" hidden>✓</a>
     </span>
   </li></ol>
@@ -275,6 +351,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="d-un-bord-a-l-autre" href="./jouer/d-un-bord-a-l-autre/" aria-label="Jouer · D’un bord à l’autre">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/d-un-bord-a-l-autre/?solution" aria-label="Voir la solution de D’un bord à l’autre" title="Voir la solution de D’un bord à l’autre" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -285,6 +362,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="deux-sorties" href="./jouer/deux-sorties/" aria-label="Jouer · Deux sorties">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/deux-sorties/?solution" aria-label="Voir la solution de Deux sorties" title="Voir la solution de Deux sorties" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -295,6 +373,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="porte-tournante" href="./jouer/porte-tournante/" aria-label="Jouer · Porte tournante">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/porte-tournante/?solution" aria-label="Voir la solution de Porte tournante" title="Voir la solution de Porte tournante" hidden>✓</a>
     </span>
   </li></ol>
@@ -317,6 +396,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="temps-d-arret" href="./jouer/temps-d-arret/" aria-label="Jouer · Un temps d’arrêt">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/temps-d-arret/?solution" aria-label="Voir la solution de Un temps d’arrêt" title="Voir la solution de Un temps d’arrêt" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -327,6 +407,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="points-fixes" href="./jouer/points-fixes/" aria-label="Jouer · Points fixes">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/points-fixes/?solution" aria-label="Voir la solution de Points fixes" title="Voir la solution de Points fixes" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -337,17 +418,18 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="lignes-d-attache" href="./jouer/lignes-d-attache/" aria-label="Jouer · Lignes d’attache">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/lignes-d-attache/?solution" aria-label="Voir la solution de Lignes d’attache" title="Voir la solution de Lignes d’attache" hidden>✓</a>
     </span>
   </li></ol>
-        </section><section class="panel world-panel" id="portails" aria-labelledby="world-portails">
+        </section><section class="panel world-panel panel-framed panel-classic" id="portails" aria-labelledby="world-portails">
           <header>
             <div class="world-heading">
               <div class="world-title">
                 <h3 id="world-portails">Passages</h3>
                 <span class="world-progress" data-world-count title="niveaux résolus">0/3</span>
               </div>
-              
+              <span class="panel-label">Classique</span>
             </div>
             <p>Reconstitue les trajets à travers un, deux puis trois portails.</p>
           </header>
@@ -359,6 +441,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="seuil" href="./jouer/seuil/" aria-label="Jouer · Le seuil">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/seuil/?solution" aria-label="Voir la solution de Le seuil" title="Voir la solution de Le seuil" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -369,6 +452,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="bifurcation" href="./jouer/bifurcation/" aria-label="Jouer · Bifurcation">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/bifurcation/?solution" aria-label="Voir la solution de Bifurcation" title="Voir la solution de Bifurcation" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -379,17 +463,18 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="relais-croises" href="./jouer/relais-croises/" aria-label="Jouer · Relais croisés">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/relais-croises/?solution" aria-label="Voir la solution de Relais croisés" title="Voir la solution de Relais croisés" hidden>✓</a>
     </span>
   </li></ol>
-        </section><section class="panel world-panel" id="escales" aria-labelledby="world-escales">
+        </section><section class="panel world-panel panel-framed panel-classic" id="escales" aria-labelledby="world-escales">
           <header>
             <div class="world-heading">
               <div class="world-title">
                 <h3 id="world-escales">Escales</h3>
                 <span class="world-progress" data-world-count title="niveaux résolus">0/3</span>
               </div>
-              
+              <span class="panel-label">Classique</span>
             </div>
             <p>Suis les jetons à travers les portails et déduis où les ancres les retiennent au cliché suivant.</p>
           </header>
@@ -401,6 +486,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="courte-escale" href="./jouer/courte-escale/" aria-label="Jouer · Courte escale">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/courte-escale/?solution" aria-label="Voir la solution de Courte escale" title="Voir la solution de Courte escale" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -411,6 +497,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="relais-fixe" href="./jouer/relais-fixe/" aria-label="Jouer · Relais fixe">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/relais-fixe/?solution" aria-label="Voir la solution de Relais fixe" title="Voir la solution de Relais fixe" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -421,17 +508,18 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="point-de-bascule" href="./jouer/point-de-bascule/" aria-label="Jouer · Point de bascule">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/point-de-bascule/?solution" aria-label="Voir la solution de Point de bascule" title="Voir la solution de Point de bascule" hidden>✓</a>
     </span>
   </li></ol>
-        </section><section class="panel world-panel world-panel-wide" id="confluences" aria-labelledby="world-confluences">
+        </section><section class="panel world-panel world-panel-wide panel-framed panel-classic" id="confluences" aria-labelledby="world-confluences">
           <header>
             <div class="world-heading">
               <div class="world-title">
                 <h3 id="world-confluences">Confluences</h3>
                 <span class="world-progress" data-world-count title="niveaux résolus">0/6</span>
               </div>
-              
+              <span class="panel-label">Classique</span>
             </div>
             <p>Croise les trajectoires, les ancres, les portails et les badges. Deux séries ont un cliché illisible.</p>
           </header>
@@ -443,6 +531,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="bords-croises" href="./jouer/bords-croises/" aria-label="Jouer · Bords croisés">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/bords-croises/?solution" aria-label="Voir la solution de Bords croisés" title="Voir la solution de Bords croisés" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -453,6 +542,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="a-contretemps" href="./jouer/a-contretemps/" aria-label="Jouer · À contretemps">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/a-contretemps/?solution" aria-label="Voir la solution de À contretemps" title="Voir la solution de À contretemps" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -463,6 +553,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="angles-morts" href="./jouer/angles-morts/" aria-label="Jouer · Angles morts">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/angles-morts/?solution" aria-label="Voir la solution de Angles morts" title="Voir la solution de Angles morts" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -473,6 +564,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="coupure" href="./jouer/coupure/" aria-label="Jouer · Coupure">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/coupure/?solution" aria-label="Voir la solution de Coupure" title="Voir la solution de Coupure" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -483,6 +575,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="contre-courant" href="./jouer/contre-courant/" aria-label="Jouer · Contre-courant">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/contre-courant/?solution" aria-label="Voir la solution de Contre-courant" title="Voir la solution de Contre-courant" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -493,17 +586,18 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="derniere-image" href="./jouer/derniere-image/" aria-label="Jouer · Dernière image">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/derniere-image/?solution" aria-label="Voir la solution de Dernière image" title="Voir la solution de Dernière image" hidden>✓</a>
     </span>
   </li></ol>
-        </section><section class="panel world-panel" id="ligne-de-feu" aria-labelledby="world-ligne-de-feu">
+        </section><section class="panel world-panel panel-framed panel-classic" id="ligne-de-feu" aria-labelledby="world-ligne-de-feu">
           <header>
             <div class="world-heading">
               <div class="world-title">
                 <h3 id="world-ligne-de-feu">Ligne de feu</h3>
                 <span class="world-progress" data-world-count title="niveaux résolus">0/3</span>
               </div>
-              
+              <span class="panel-label">Classique</span>
             </div>
             <p>Une case en feu doit rester vide au cliché suivant. Combine le feu avec les ancres, les portails et un cliché illisible.</p>
           </header>
@@ -515,6 +609,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="point-chaud" href="./jouer/point-chaud/" aria-label="Jouer · Point chaud">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/point-chaud/?solution" aria-label="Voir la solution de Point chaud" title="Voir la solution de Point chaud" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -525,6 +620,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="contre-feu" href="./jouer/contre-feu/" aria-label="Jouer · Contre-feu">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/contre-feu/?solution" aria-label="Voir la solution de Contre-feu" title="Voir la solution de Contre-feu" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -535,17 +631,18 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="derniere-braise" href="./jouer/derniere-braise/" aria-label="Jouer · Dernière braise">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/derniere-braise/?solution" aria-label="Voir la solution de Dernière braise" title="Voir la solution de Dernière braise" hidden>✓</a>
     </span>
   </li></ol>
-        </section><section class="panel world-panel" id="lignes-de-fracture" aria-labelledby="world-lignes-de-fracture">
+        </section><section class="panel world-panel panel-framed panel-classic" id="lignes-de-fracture" aria-labelledby="world-lignes-de-fracture">
           <header>
             <div class="world-heading">
               <div class="world-title">
                 <h3 id="world-lignes-de-fracture">Lignes de fracture</h3>
                 <span class="world-progress" data-world-count title="niveaux résolus">0/3</span>
               </div>
-              
+              <span class="panel-label">Classique</span>
             </div>
             <p>Suis les cases fissurées sur trois clichés. Une fois qu’un jeton les a occupées, elles restent vides jusqu’à la fin de la série.</p>
           </header>
@@ -557,6 +654,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="premiere-fissure" href="./jouer/premiere-fissure/" aria-label="Jouer · Première fissure">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/premiere-fissure/?solution" aria-label="Voir la solution de Première fissure" title="Voir la solution de Première fissure" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -567,6 +665,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="sous-tension" href="./jouer/sous-tension/" aria-label="Jouer · Sous tension">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/sous-tension/?solution" aria-label="Voir la solution de Sous tension" title="Voir la solution de Sous tension" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -577,6 +676,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="replique" href="./jouer/replique/" aria-label="Jouer · Réplique">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/replique/?solution" aria-label="Voir la solution de Réplique" title="Voir la solution de Réplique" hidden>✓</a>
     </span>
   </li></ol>
@@ -599,6 +699,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="plan-rapproche" href="./jouer/plan-rapproche/" aria-label="Jouer · Plan rapproché">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/plan-rapproche/?solution" aria-label="Voir la solution de Plan rapproché" title="Voir la solution de Plan rapproché" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -609,6 +710,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="double-exposition" href="./jouer/double-exposition/" aria-label="Jouer · Double exposition">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/double-exposition/?solution" aria-label="Voir la solution de Double exposition" title="Voir la solution de Double exposition" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -619,6 +721,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="sur-le-negatif" href="./jouer/sur-le-negatif/" aria-label="Jouer · Sur le négatif">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/sur-le-negatif/?solution" aria-label="Voir la solution de Sur le négatif" title="Voir la solution de Sur le négatif" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -629,6 +732,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="grain-fin" href="./jouer/grain-fin/" aria-label="Jouer · Grain fin">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/grain-fin/?solution" aria-label="Voir la solution de Grain fin" title="Voir la solution de Grain fin" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -639,6 +743,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="trainee-de-lumiere" href="./jouer/trainee-de-lumiere/" aria-label="Jouer · Traînée de lumière">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/trainee-de-lumiere/?solution" aria-label="Voir la solution de Traînée de lumière" title="Voir la solution de Traînée de lumière" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -649,17 +754,18 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="dernier-tirage" href="./jouer/dernier-tirage/" aria-label="Jouer · Dernier tirage">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/dernier-tirage/?solution" aria-label="Voir la solution de Dernier tirage" title="Voir la solution de Dernier tirage" hidden>✓</a>
     </span>
   </li></ol>
-        </section><section class="panel world-panel world-panel-wide" id="failles-ouvertes" aria-labelledby="world-failles-ouvertes">
+        </section><section class="panel world-panel world-panel-wide panel-framed panel-classic" id="failles-ouvertes" aria-labelledby="world-failles-ouvertes">
           <header>
             <div class="world-heading">
               <div class="world-title">
                 <h3 id="world-failles-ouvertes">Failles ouvertes</h3>
                 <span class="world-progress" data-world-count title="niveaux résolus">0/6</span>
               </div>
-              
+              <span class="panel-label">Classique</span>
             </div>
             <p>Des cases fissurées et plus de place que de jetons. Déduis quelles rangées et colonnes restent vides sur chaque cliché.</p>
           </header>
@@ -671,6 +777,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="premier-ecart" href="./jouer/premier-ecart/" aria-label="Jouer · Premier écart">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/premier-ecart/?solution" aria-label="Voir la solution de Premier écart" title="Voir la solution de Premier écart" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -681,6 +788,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="sol-ajoure" href="./jouer/sol-ajoure/" aria-label="Jouer · Sol ajouré">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/sol-ajoure/?solution" aria-label="Voir la solution de Sol ajouré" title="Voir la solution de Sol ajouré" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -691,6 +799,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="appuis-precaires" href="./jouer/appuis-precaires/" aria-label="Jouer · Appuis précaires">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/appuis-precaires/?solution" aria-label="Voir la solution de Appuis précaires" title="Voir la solution de Appuis précaires" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -701,6 +810,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="porte-a-faux" href="./jouer/porte-a-faux/" aria-label="Jouer · En porte-à-faux">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/porte-a-faux/?solution" aria-label="Voir la solution de En porte-à-faux" title="Voir la solution de En porte-à-faux" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -711,6 +821,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="ligne-de-rupture" href="./jouer/ligne-de-rupture/" aria-label="Jouer · Ligne de rupture">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/ligne-de-rupture/?solution" aria-label="Voir la solution de Ligne de rupture" title="Voir la solution de Ligne de rupture" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -721,6 +832,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="effondrement" href="./jouer/effondrement/" aria-label="Jouer · Effondrement">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/effondrement/?solution" aria-label="Voir la solution de Effondrement" title="Voir la solution de Effondrement" hidden>✓</a>
     </span>
   </li></ol>
@@ -728,7 +840,7 @@
           <header>
             <div class="world-heading">
               <div class="world-title">
-                <h3 id="world-le-sablier">Le sablier</h3>
+                <h3 id="world-le-sablier">Écoulement de sablier</h3>
                 <span class="world-progress" data-world-count title="niveaux résolus">0/3</span>
               </div>
               <span class="panel-label">Bonus</span>
@@ -743,6 +855,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="premier-instant" href="./jouer/premier-instant/" aria-label="Jouer · Premier instant">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/premier-instant/?solution" aria-label="Voir la solution de Premier instant" title="Voir la solution de Premier instant" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -753,6 +866,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="temps-suspendu" href="./jouer/temps-suspendu/" aria-label="Jouer · Temps suspendu">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/temps-suspendu/?solution" aria-label="Voir la solution de Temps suspendu" title="Voir la solution de Temps suspendu" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -763,6 +877,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="fil-du-temps" href="./jouer/fil-du-temps/" aria-label="Jouer · Le fil du temps">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/fil-du-temps/?solution" aria-label="Voir la solution de Le fil du temps" title="Voir la solution de Le fil du temps" hidden>✓</a>
     </span>
   </li></ol>
@@ -775,7 +890,7 @@
               </div>
               <span class="panel-label">Hardcore</span>
             </div>
-            <p>Des indices rares, des règles à croiser et un cliché illisible à reconstituer au dernier tableau.</p>
+            <p>Des indices rares, des règles à croiser et un cliché illisible à reconstituer au dernier niveau.</p>
           </header>
           <ol class="level-list"><li class="level-card">
     
@@ -785,6 +900,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="sous-pression" href="./jouer/sous-pression/" aria-label="Jouer · Sous pression">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/sous-pression/?solution" aria-label="Voir la solution de Sous pression" title="Voir la solution de Sous pression" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -795,6 +911,7 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="sans-issue" href="./jouer/sans-issue/" aria-label="Jouer · Sans issue">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/sans-issue/?solution" aria-label="Voir la solution de Sans issue" title="Voir la solution de Sans issue" hidden>✓</a>
     </span>
   </li><li class="level-card">
@@ -805,13 +922,95 @@
     </span>
     <span class="level-actions">
       <a class="level-action" data-level-link="eclipse-totale" href="./jouer/eclipse-totale/" aria-label="Jouer · Éclipse totale">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
       <a class="level-check" href="./jouer/eclipse-totale/?solution" aria-label="Voir la solution de Éclipse totale" title="Voir la solution de Éclipse totale" hidden>✓</a>
+    </span>
+  </li></ol>
+        </section><section class="panel world-panel world-panel-wide panel-framed panel-classic" id="les-impulsions" aria-labelledby="world-les-impulsions">
+          <header>
+            <div class="world-heading">
+              <div class="world-title">
+                <h3 id="world-les-impulsions">Les impulsions</h3>
+                <span class="world-progress" data-world-count title="niveaux résolus">0/6</span>
+              </div>
+              <span class="panel-label">Classique</span>
+            </div>
+            <p>Tous les jetons n’avancent pas au même rythme.</p>
+          </header>
+          <ol class="level-list" style="--level-rows: 3"><li class="level-card">
+    
+    <span class="level-caption">
+      <strong>Premier élan</strong>
+      <span>Intermédiaire · 6 × 6 · 2 photos</span>
+    </span>
+    <span class="level-actions">
+      <a class="level-action" data-level-link="premier-elan" href="./jouer/premier-elan/" aria-label="Jouer · Premier élan">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
+      <a class="level-check" href="./jouer/premier-elan/?solution" aria-label="Voir la solution de Premier élan" title="Voir la solution de Premier élan" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
+    
+    <span class="level-caption">
+      <strong>Double cadence</strong>
+      <span>Difficile · 8 × 8 · 3 photos</span>
+    </span>
+    <span class="level-actions">
+      <a class="level-action" data-level-link="double-cadence" href="./jouer/double-cadence/" aria-label="Jouer · Double cadence">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
+      <a class="level-check" href="./jouer/double-cadence/?solution" aria-label="Voir la solution de Double cadence" title="Voir la solution de Double cadence" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
+    
+    <span class="level-caption">
+      <strong>Sauts anonymes</strong>
+      <span>Expert · 8 × 8 · 3 photos</span>
+    </span>
+    <span class="level-actions">
+      <a class="level-action" data-level-link="sauts-anonymes" href="./jouer/sauts-anonymes/" aria-label="Jouer · Sauts anonymes">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
+      <a class="level-check" href="./jouer/sauts-anonymes/?solution" aria-label="Voir la solution de Sauts anonymes" title="Voir la solution de Sauts anonymes" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
+    
+    <span class="level-caption">
+      <strong>Appuis déphasés</strong>
+      <span>Expert · 8 × 8 · 3 photos</span>
+    </span>
+    <span class="level-actions">
+      <a class="level-action" data-level-link="appuis-dephases" href="./jouer/appuis-dephases/" aria-label="Jouer · Appuis déphasés">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
+      <a class="level-check" href="./jouer/appuis-dephases/?solution" aria-label="Voir la solution de Appuis déphasés" title="Voir la solution de Appuis déphasés" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
+    
+    <span class="level-caption">
+      <strong>Bond de faille</strong>
+      <span>Expert · 8 × 8 · 3 photos</span>
+    </span>
+    <span class="level-actions">
+      <a class="level-action" data-level-link="bond-de-faille" href="./jouer/bond-de-faille/" aria-label="Jouer · Bond de faille">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
+      <a class="level-check" href="./jouer/bond-de-faille/?solution" aria-label="Voir la solution de Bond de faille" title="Voir la solution de Bond de faille" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
+    
+    <span class="level-caption">
+      <strong>Point de réception</strong>
+      <span>Expert · 6 × 6 · 4 photos</span>
+    </span>
+    <span class="level-actions">
+      <a class="level-action" data-level-link="point-de-reception" href="./jouer/point-de-reception/" aria-label="Jouer · Point de réception">Jouer</a>
+      <span class="level-clock" aria-hidden="true" hidden></span>
+      <a class="level-check" href="./jouer/point-de-reception/?solution" aria-label="Voir la solution de Point de réception" title="Voir la solution de Point de réception" hidden>✓</a>
     </span>
   </li></ol>
         </section>
     </div>
   </section>
-  <p class="save-note" data-storage-note>La progression se conserve dans ce navigateur.</p>
+  <div>
+    <p class="save-note" data-storage-note>La progression se conserve dans ce navigateur.</p>
+    <p class="save-note home-dedication" lang="fr">Pour ma sœur Pôssinou, qui aime les jeux de logique, bon anniversaire, je t’aime <span aria-hidden="true">♥</span></p>
+  </div>
 </main>
   <footer class="page site-footer">
     <a class="vibe-credit" href="mailto:lemer.guillaume@outlook.fr" lang="fr">
@@ -825,7 +1024,91 @@
         <h2 id="rules-title">Comment jouer</h2>
         <form method="dialog"><button class="close-button" aria-label="Fermer les règles">×</button></form>
       </header>
-      <ol class="rules-list"><li>Sur chaque photo, place chaque couleur une fois. Une rangée ou une colonne peut contenir au plus un jeton. Certaines restent vides sur les grilles plus grandes. Un ruban, un fond coloré ou les deux signalent les jetons déjà placés.</li><li>Entre deux photos, chaque couleur bouge d’une case, horizontalement ou verticalement.</li><li>Choisis une couleur et clique sur une case pour l’ajouter. Clique de nouveau pour la retirer. Une même case peut accueillir plusieurs hypothèses. Place une croix pour marquer une case vide.</li><li>Le bouton Vérifier s’active lorsque chaque couleur apparaît une fois par photo, avec au plus un jeton par rangée et par colonne.</li><li>Certains tableaux ajoutent des indices, des mécaniques ou des règles particulières. Ces éléments sont signalés sous les grilles pendant la partie.</li></ol>
+      <ol class="rules-list"><li>Sur chaque photo, place chaque couleur une fois. Une rangée ou une colonne peut contenir au plus un jeton. Certaines restent vides sur les grilles plus grandes. Un ruban, un fond coloré ou les deux signalent les jetons déjà placés.</li><li>Sauf règle indiquée sous les grilles, chaque couleur bouge d’une case horizontalement ou verticalement entre deux photos.</li><li>Choisis une couleur et clique sur une case pour l’ajouter. Clique de nouveau pour la retirer. Une même case peut accueillir plusieurs hypothèses. Place une croix pour marquer une case vide.</li><li>Le bouton Vérifier s’active lorsque chaque couleur apparaît une fois par photo, avec au plus un jeton par rangée et par colonne.</li><li>Certains niveaux ajoutent des indices, des mécaniques ou des règles particulières. Ces éléments sont signalés sous les grilles pendant la partie.</li></ol>
+    <button class="button button-outline catalog-toggle" type="button" aria-controls="cell-catalog" aria-expanded="false">
+      Catalogue des cases spéciales <span class="catalog-chevron" aria-hidden="true"></span>
+    </button>
+    <ol id="cell-catalog" class="cell-catalog" aria-label="Catalogue des cases spéciales" hidden>
+      <li>
+        <span class="cell catalog-cell" data-marker="occupied" aria-hidden="true"></span>
+        <div><h3>Case occupée</h3><p>Les pointillés indiquent la présence d’un jeton sur ce cliché.</p></div>
+      </li><li>
+        <span class="cell catalog-cell" data-marker="tracer" aria-hidden="true"><span class="tracer-marker">1</span></span>
+        <div><h3>Badges numérotés</h3><p>Un même numéro suit la même couleur d’un cliché à l’autre.</p></div>
+      </li><li>
+        <span class="cell catalog-cell" data-gate="A" data-portal-side="east" aria-hidden="true"><span class="portal-marker" data-gate="A" data-side="east">A</span></span>
+        <div><h3>Portail</h3><p>Le trait coloré indique sur quel bord s’ouvre le portail. Depuis cette case, un jeton peut rejoindre la case de même lettre en un pas.</p></div>
+      </li><li>
+        <span class="cell catalog-cell" data-anchor aria-hidden="true"><span class="feature-marker anchor-marker">⚓︎</span></span>
+        <div><h3>Ancre</h3><p>Un jeton sur une ancre bleue garde sa case au cliché suivant. Une ancre sans pointillés peut rester vide.</p></div>
+      </li><li>
+        <span class="cell catalog-cell" data-fire aria-hidden="true"><span class="feature-marker fire-marker"></span></span>
+        <div><h3>Case en feu</h3><p>La même case doit rester vide au cliché suivant, même si elle est vide sur le cliché où elle brûle.</p></div>
+      </li><li>
+        <span class="cell catalog-cell" data-fragile aria-hidden="true"><span class="feature-marker fragile-marker"></span></span>
+        <div><h3>Case fragile</h3><p>Une case fissurée peut rester vide ou accueillir un jeton sur un seul cliché. Une fois occupée, elle doit rester vide sur tous les suivants, quelle que soit la couleur du jeton.</p></div>
+      </li>
+    </ol>
+      <form class="dialog-footer" method="dialog"><button class="button button-primary">Fermer</button></form>
+    </div>
+  </dialog>
+  <dialog id="achievements-dialog" aria-labelledby="achievements-title">
+    <div class="dialog-body">
+      <header class="dialog-heading">
+        <h2 id="achievements-title">Succès</h2>
+        <form method="dialog"><button class="close-button" aria-label="Fermer la collection">×</button></form>
+      </header>
+      <div class="achievement-overview">
+    <div class="world-counts" aria-live="polite">
+      <p class="world-total" aria-atomic="true">
+    <strong data-collection-level-count>0/60</strong>
+    <span>niveaux résolus</span>
+  </p>
+  <p class="world-total world-total-completed" aria-atomic="true">
+    <strong data-collection-table-count>0/15</strong>
+    <span>tableaux complétés</span>
+  </p>
+    </div>
+    <button class="button button-outline" id="open-progress-share" type="button" aria-haspopup="dialog">
+      Partager
+    </button>
+  </div>
+  <p class="achievement-count" data-achievement-count></p>
+  <div class="achievement-collection" data-achievement-list></div>
+      <form class="dialog-footer" method="dialog"><button class="button button-primary">Fermer</button></form>
+    </div>
+  </dialog>
+  <dialog id="progress-share-dialog" aria-labelledby="progress-share-title">
+    <div class="dialog-body">
+      <header class="dialog-heading">
+        <h2 id="progress-share-title">Partager ma progression</h2>
+        <form method="dialog"><button class="close-button" aria-label="Fermer le partage">×</button></form>
+      </header>
+      <div class="share-layout">
+    <fieldset class="share-formats">
+      <legend>Format de l’image</legend>
+      <div class="share-format-options">
+        <label class="share-format">
+          <input type="radio" name="progress-share-format" value="post" checked>
+          <span><strong>Post carré</strong><small>1080 × 1080</small></span>
+        </label>
+        <label class="share-format">
+          <input type="radio" name="progress-share-format" value="story">
+          <span><strong>Story</strong><small>1080 × 1920</small></span>
+        </label>
+      </div>
+    </fieldset>
+    <div class="share-preview">
+      <canvas data-share-canvas width="1080" height="1080" role="img" aria-label="Aperçu de ma progression sur DotStep"></canvas>
+    </div>
+    <div class="share-actions">
+      <a class="button button-primary" data-share-download aria-disabled="true">Télécharger le PNG</a>
+      <button class="button button-outline" type="button" data-share-native hidden>Partager l’image</button>
+      <button class="button button-outline" type="button" data-share-copy>Copier le texte et le lien</button>
+      <p data-share-status role="status" hidden></p>
+      <textarea data-share-text aria-label="Copier le texte et le lien" readonly hidden></textarea>
+    </div>
+  </div>
       <form class="dialog-footer" method="dialog"><button class="button button-primary">Fermer</button></form>
     </div>
   </dialog>
@@ -835,7 +1118,13 @@
         <h2 id="settings-title">Réglages</h2>
         <form method="dialog"><button class="close-button" aria-label="Fermer les réglages">×</button></form>
       </header>
-      <fieldset class="settings-group">
+      <section class="settings-group" aria-labelledby="language-title">
+      <h3 id="language-title">Langue</h3>
+      <div class="settings-options">
+        <a class="settings-choice" data-language="fr" href="./" lang="fr" hreflang="fr" aria-current="true">Français</a><a class="settings-choice" data-language="en" href="en/" lang="en" hreflang="en">English</a>
+      </div>
+    </section>
+    <fieldset class="settings-group">
       <legend>Main de jeu</legend>
       <p>En portrait sur mobile, les grilles sont à droite en mode droitier et à gauche en mode gaucher.</p>
       <div class="settings-options">
@@ -844,23 +1133,41 @@
       </div>
     </fieldset>
     <fieldset class="settings-group">
+      <legend>Affichage des jetons</legend>
+      <div class="settings-options">
+        <label class="settings-choice">
+          <input type="radio" name="token-display" value="shapes" checked>
+          <span class="token" data-color="violet" data-letter="V" data-token-preview="shapes" aria-hidden="true"><i></i></span>
+          <span>Couleurs et formes</span>
+        </label><label class="settings-choice">
+          <input type="radio" name="token-display" value="mixed">
+          <span class="token" data-color="violet" data-letter="V" data-token-preview="mixed" aria-hidden="true"><i></i></span>
+          <span>Couleurs et lettres</span>
+        </label><label class="settings-choice">
+          <input type="radio" name="token-display" value="letters">
+          <span class="token" data-color="violet" data-letter="V" data-token-preview="letters" aria-hidden="true"><i></i></span>
+          <span>Lettres seules</span>
+        </label>
+      </div>
+    </fieldset>
+    <fieldset class="settings-group">
       <legend>Jetons déjà placés</legend>
       <div class="settings-options clue-options">
         <label class="settings-choice">
           <input type="radio" name="clue-style" value="ribbon" checked>
-          <span class="clue-sample" data-clue-style="ribbon" aria-hidden="true"><span class="token" data-color="menthe"><i></i></span></span>
+          <span class="clue-sample" data-clue-style="ribbon" aria-hidden="true"><span class="token" data-color="menthe" data-letter="M"><i></i></span></span>
           <span>Ruban</span>
         </label><label class="settings-choice">
           <input type="radio" name="clue-style" value="black">
-          <span class="clue-sample" data-clue-style="black" aria-hidden="true"><span class="token" data-color="menthe"><i></i></span></span>
+          <span class="clue-sample" data-clue-style="black" aria-hidden="true"><span class="token" data-color="menthe" data-letter="M"><i></i></span></span>
           <span>Noir</span>
         </label><label class="settings-choice">
           <input type="radio" name="clue-style" value="gray">
-          <span class="clue-sample" data-clue-style="gray" aria-hidden="true"><span class="token" data-color="menthe"><i></i></span></span>
+          <span class="clue-sample" data-clue-style="gray" aria-hidden="true"><span class="token" data-color="menthe" data-letter="M"><i></i></span></span>
           <span>Gris</span>
         </label><label class="settings-choice">
           <input type="radio" name="clue-style" value="gold">
-          <span class="clue-sample" data-clue-style="gold" aria-hidden="true"><span class="token" data-color="menthe"><i></i></span></span>
+          <span class="clue-sample" data-clue-style="gold" aria-hidden="true"><span class="token" data-color="menthe" data-letter="M"><i></i></span></span>
           <span>Or</span>
         </label>
       </div>
@@ -877,15 +1184,9 @@
         </label>
       </div>
     </fieldset>
-    <section class="settings-group" aria-labelledby="language-title">
-      <h3 id="language-title">Langue</h3>
-      <div class="settings-options">
-        <a class="settings-choice" data-language="fr" href="./" lang="fr" hreflang="fr" aria-current="true">Français</a><a class="settings-choice" data-language="en" href="en/" lang="en" hreflang="en">English</a>
-      </div>
-    </section>
     <section class="settings-group" aria-labelledby="progress-title">
       <h3 id="progress-title">Progression</h3>
-      <p id="reset-progress-help">Maintiens le bouton 3 secondes pour effacer tes tableaux résolus et tes parties en cours sur ce navigateur.</p>
+      <p id="reset-progress-help">Maintiens le bouton 3 secondes pour effacer tes niveaux résolus, tes parties en cours et tes succès sur ce navigateur.</p>
       <button class="button button-outline reset-progress" type="button" data-reset-progress aria-describedby="reset-progress-help">
         <span>Réinitialiser la progression</span>
       </button>
