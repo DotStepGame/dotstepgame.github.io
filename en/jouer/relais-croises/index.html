@@ -1,16 +1,28 @@
 <!doctype html>
-<html lang="en" data-hand="right" data-clue-style="ribbon" data-colored-ribbon="false" data-clear-color-shortcut="false">
+<html lang="en" data-hand="right" data-token-display="shapes" data-clue-style="ribbon" data-colored-ribbon="false" data-clear-color-shortcut="false">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f1220">
-  <meta name="description" content="DotStep is a colour logic game. Compare the photos and work out where each token moved.">
+  <meta name="description" content="Crossed Relays · Passages · DotStep. 8 × 8 · 3 photos. Find the missing tokens by following their moves and the puzzle clues.">
   <title>Crossed Relays · DotStep</title>
-  <link rel="alternate" hreflang="fr" href="../../../jouer/relais-croises/"><link rel="alternate" hreflang="en" href="./">
-  <link rel="icon" type="image/png" href="../../../assets/6bcde0b6d4/icon.png">
-  <link rel="stylesheet" href="../../../assets/6bcde0b6d4/styles.css">
-  <link rel="stylesheet" href="../../../assets/6bcde0b6d4/signature.css">
-  <script type="module" src="../../../assets/6bcde0b6d4/app.js"></script>
+  <link rel="canonical" href="https://dotstepgame.github.io/en/jouer/relais-croises/">
+  <link rel="alternate" hreflang="fr" href="https://dotstepgame.github.io/jouer/relais-croises/"><link rel="alternate" hreflang="en" href="https://dotstepgame.github.io/en/jouer/relais-croises/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DotStep">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://dotstepgame.github.io/en/jouer/relais-croises/">
+  <meta property="og:title" content="Crossed Relays · DotStep">
+  <meta property="og:description" content="Crossed Relays · Passages · DotStep. 8 × 8 · 3 photos. Find the missing tokens by following their moves and the puzzle clues.">
+  <meta property="og:image" content="https://dotstepgame.github.io/dotstep-partage.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DotStep with three small grids showing how the tokens move.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../../../assets/29010860f9/icon.png">
+  <link rel="stylesheet" href="../../../assets/29010860f9/styles.css">
+  <link rel="stylesheet" href="../../../assets/29010860f9/signature.css">
+  <script type="module" src="../../../assets/29010860f9/app.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -20,19 +32,23 @@
         <span>Dot<span class="brand-accent">Step</span></span>
       </a>
       <nav aria-label="Main navigation">
-        <a href="../../#mondes">Puzzles</a>
-        <button class="button button-outline nav-button" id="open-settings" type="button" aria-haspopup="dialog">
-          <span class="nav-icon nav-nut" aria-hidden="true"></span>Settings
+        <a href="../../#mondes">Puzzle sets</a>
+        <button class="button button-outline nav-button achievement-nav" id="open-achievements" type="button" aria-haspopup="dialog" aria-label="Achievements">
+          <span class="nav-icon achievement-icon" style="--badge-icon:16" aria-hidden="true"></span>
+          <span class="achievement-nav-label">Achievements</span>
         </button>
-        <button class="button button-outline nav-button" id="open-rules" type="button" aria-haspopup="dialog">
-          <span class="nav-icon nav-book" aria-hidden="true"></span>Rules
+        <button class="button button-outline nav-button" id="open-settings" type="button" aria-haspopup="dialog" aria-label="Settings">
+          <span class="nav-icon nav-nut" aria-hidden="true"></span><span class="nav-button-label">Settings</span>
+        </button>
+        <button class="button button-outline nav-button" id="open-rules" type="button" aria-haspopup="dialog" aria-label="Rules">
+          <span class="nav-icon nav-book" aria-hidden="true"></span><span class="nav-button-label">Rules</span>
         </button>
       </nav>
     </div>
   </header>
   
 <main class="page game-page" data-game="relais-croises" data-photo-count="3">
-  <a class="back-link" href="../../#portails">All puzzles</a>
+  <a class="back-link" href="../../#portails">All sets</a>
   <header class="game-heading">
     <div>
       <p class="game-group">Passages · Expert</p>
@@ -52,18 +68,31 @@
         <div class="shots" data-shots data-count="3" style="--shots: 3; --board-columns: 8; --board-rows: 8"></div>
       </section>
       <section class="panel control-panel" aria-label="Game controls">
-        <h2>Your tokens</h2>
-        <p class="control-copy">Choose a colour, then tap a square. Tap again to remove it.</p>
-        <div class="palette" data-palette role="group" aria-label="Tokens and notes"></div>
-        <div class="edit-actions">
-          <button class="text-button" type="button" data-undo title="Undo (Ctrl + Z or ⌘ + Z)" disabled>Undo</button>
-          <button class="text-button" type="button" data-reset>Start over</button>
+        <div class="control-tools">
+          <h2>Your tokens</h2>
+          <p class="control-copy">Choose a colour, then tap a square. Tap again to remove it.</p>
+          <div class="trajectory-options">
+            <label class="trajectory-toggle"><input type="checkbox" data-highlight-tokens> <span>Highlight selected tokens</span></label>
+            <label class="trajectory-toggle"><input type="checkbox" data-trajectory> <span>Show trajectory</span></label>
+            
+          </div>
+          
+          <div class="palette" data-palette role="group" aria-label="Tokens and notes"></div>
+          <div class="edit-actions">
+            <button class="text-button" type="button" data-undo title="Undo (Ctrl + Z or ⌘ + Z)" disabled>Undo</button>
+            <button class="text-button" type="button" data-reset>Start over</button>
+          </div>
         </div>
         <div class="validation">
+          <div class="victory" data-victory hidden>
+            <p class="victory-title"><span aria-hidden="true">✓</span> <strong>Puzzle solved!</strong></p>
+            <p class="victory-next-title">Up next · Short Stop</p>
+            <p class="victory-achievement" data-unlock-note role="status" hidden></p>
+          </div>
           <p data-readiness class="readiness"></p>
           <p data-feedback class="feedback" role="status"></p>
           <button class="button button-verify" type="button" data-verify disabled>Check</button>
-          <a class="button button-primary" href="../../jouer/courte-escale/" data-next hidden>Next puzzle</a>
+          <a class="button victory-next" href="../../jouer/courte-escale/" data-next hidden>Next puzzle <span aria-hidden="true">→</span></a>
           <p class="save-note" data-storage-note hidden>Local saves are unavailable in this browser.</p>
         </div>
       </section>
@@ -93,7 +122,91 @@
         <h2 id="rules-title">How to play</h2>
         <form method="dialog"><button class="close-button" aria-label="Close rules">×</button></form>
       </header>
-      <ol class="rules-list"><li>Place each colour once in each photo. A row or column can hold at most one token. Some stay empty on larger boards. A ribbon, a coloured square or both mark the given tokens.</li><li>Between photos, each colour moves one square horizontally or vertically.</li><li>Choose a colour and tap a square to add it. Tap again to remove it. You can try several colours in the same square. Use a cross to mark an empty square.</li><li>Check is enabled when each photo has one token per colour and at most one in each row and column.</li><li>Some puzzles have extra clues, mechanics or rules. Look below the grids while you play.</li></ol>
+      <ol class="rules-list"><li>Place each colour once in each photo. A row or column can hold at most one token. Some stay empty on larger boards. A ribbon, a coloured square or both mark the given tokens.</li><li>Each colour moves one square horizontally or vertically between photos, except where the clues below the grids specify a special rule.</li><li>Choose a colour and tap a square to add it. Tap again to remove it. You can try several colours in the same square. Use a cross to mark an empty square.</li><li>Check is enabled when each photo has one token per colour and at most one in each row and column.</li><li>Some puzzles have extra clues, mechanics or rules. Look below the grids while you play.</li></ol>
+    <button class="button button-outline catalog-toggle" type="button" aria-controls="cell-catalog" aria-expanded="false">
+      Special square catalogue <span class="catalog-chevron" aria-hidden="true"></span>
+    </button>
+    <ol id="cell-catalog" class="cell-catalog" aria-label="Special square catalogue" hidden>
+      <li>
+        <span class="cell catalog-cell" data-marker="occupied" aria-hidden="true"></span>
+        <div><h3>Occupied square</h3><p>The dotted outline marks a token present in this photo.</p></div>
+      </li><li>
+        <span class="cell catalog-cell" data-marker="tracer" aria-hidden="true"><span class="tracer-marker">1</span></span>
+        <div><h3>Numbered badges</h3><p>Matching badges always follow the same colour.</p></div>
+      </li><li>
+        <span class="cell catalog-cell" data-gate="A" data-portal-side="east" aria-hidden="true"><span class="portal-marker" data-gate="A" data-side="east">A</span></span>
+        <div><h3>Portal</h3><p>The coloured line marks the edge with a portal. A token on that square can reach the portal with the same letter in one step.</p></div>
+      </li><li>
+        <span class="cell catalog-cell" data-anchor aria-hidden="true"><span class="feature-marker anchor-marker">⚓︎</span></span>
+        <div><h3>Anchor</h3><p>A token on a blue anchor stays in that square in the next photo. An anchor with a solid outline can be empty.</p></div>
+      </li><li>
+        <span class="cell catalog-cell" data-fire aria-hidden="true"><span class="feature-marker fire-marker"></span></span>
+        <div><h3>Burning square</h3><p>The same square must be empty in the next photo, even if it is empty when it burns.</p></div>
+      </li><li>
+        <span class="cell catalog-cell" data-fragile aria-hidden="true"><span class="feature-marker fragile-marker"></span></span>
+        <div><h3>Fragile square</h3><p>A cracked square may be empty or hold a token in a single photo. Once occupied, it must stay empty in every later photo, regardless of the token’s colour.</p></div>
+      </li>
+    </ol>
+      <form class="dialog-footer" method="dialog"><button class="button button-primary">Close</button></form>
+    </div>
+  </dialog>
+  <dialog id="achievements-dialog" aria-labelledby="achievements-title">
+    <div class="dialog-body">
+      <header class="dialog-heading">
+        <h2 id="achievements-title">Achievements</h2>
+        <form method="dialog"><button class="close-button" aria-label="Close the collection">×</button></form>
+      </header>
+      <div class="achievement-overview">
+    <div class="world-counts" aria-live="polite">
+      <p class="world-total" aria-atomic="true">
+    <strong data-collection-level-count>0/60</strong>
+    <span>levels solved</span>
+  </p>
+  <p class="world-total world-total-completed" aria-atomic="true">
+    <strong data-collection-table-count>0/15</strong>
+    <span>sets completed</span>
+  </p>
+    </div>
+    <button class="button button-outline" id="open-progress-share" type="button" aria-haspopup="dialog">
+      Share
+    </button>
+  </div>
+  <p class="achievement-count" data-achievement-count></p>
+  <div class="achievement-collection" data-achievement-list></div>
+      <form class="dialog-footer" method="dialog"><button class="button button-primary">Close</button></form>
+    </div>
+  </dialog>
+  <dialog id="progress-share-dialog" aria-labelledby="progress-share-title">
+    <div class="dialog-body">
+      <header class="dialog-heading">
+        <h2 id="progress-share-title">Share my progress</h2>
+        <form method="dialog"><button class="close-button" aria-label="Close sharing">×</button></form>
+      </header>
+      <div class="share-layout">
+    <fieldset class="share-formats">
+      <legend>Image format</legend>
+      <div class="share-format-options">
+        <label class="share-format">
+          <input type="radio" name="progress-share-format" value="post" checked>
+          <span><strong>Square post</strong><small>1080 × 1080</small></span>
+        </label>
+        <label class="share-format">
+          <input type="radio" name="progress-share-format" value="story">
+          <span><strong>Story</strong><small>1080 × 1920</small></span>
+        </label>
+      </div>
+    </fieldset>
+    <div class="share-preview">
+      <canvas data-share-canvas width="1080" height="1080" role="img" aria-label="Preview of my DotStep progress"></canvas>
+    </div>
+    <div class="share-actions">
+      <a class="button button-primary" data-share-download aria-disabled="true">Download PNG</a>
+      <button class="button button-outline" type="button" data-share-native hidden>Share image</button>
+      <button class="button button-outline" type="button" data-share-copy>Copy text and link</button>
+      <p data-share-status role="status" hidden></p>
+      <textarea data-share-text aria-label="Copy text and link" readonly hidden></textarea>
+    </div>
+  </div>
       <form class="dialog-footer" method="dialog"><button class="button button-primary">Close</button></form>
     </div>
   </dialog>
@@ -103,7 +216,13 @@
         <h2 id="settings-title">Settings</h2>
         <form method="dialog"><button class="close-button" aria-label="Close settings">×</button></form>
       </header>
-      <fieldset class="settings-group">
+      <section class="settings-group" aria-labelledby="language-title">
+      <h3 id="language-title">Language</h3>
+      <div class="settings-options">
+        <a class="settings-choice" data-language="fr" href="../../../jouer/relais-croises/" lang="fr" hreflang="fr">Français</a><a class="settings-choice" data-language="en" href="./" lang="en" hreflang="en" aria-current="true">English</a>
+      </div>
+    </section>
+    <fieldset class="settings-group">
       <legend>Playing hand</legend>
       <p>In mobile portrait mode, the grids are on the right for right-handed play and on the left for left-handed play.</p>
       <div class="settings-options">
@@ -112,23 +231,41 @@
       </div>
     </fieldset>
     <fieldset class="settings-group">
+      <legend>Token display</legend>
+      <div class="settings-options">
+        <label class="settings-choice">
+          <input type="radio" name="token-display" value="shapes" checked>
+          <span class="token" data-color="violet" data-letter="V" data-token-preview="shapes" aria-hidden="true"><i></i></span>
+          <span>Colours and shapes</span>
+        </label><label class="settings-choice">
+          <input type="radio" name="token-display" value="mixed">
+          <span class="token" data-color="violet" data-letter="V" data-token-preview="mixed" aria-hidden="true"><i></i></span>
+          <span>Colours and letters</span>
+        </label><label class="settings-choice">
+          <input type="radio" name="token-display" value="letters">
+          <span class="token" data-color="violet" data-letter="V" data-token-preview="letters" aria-hidden="true"><i></i></span>
+          <span>Letters only</span>
+        </label>
+      </div>
+    </fieldset>
+    <fieldset class="settings-group">
       <legend>Given tokens</legend>
       <div class="settings-options clue-options">
         <label class="settings-choice">
           <input type="radio" name="clue-style" value="ribbon" checked>
-          <span class="clue-sample" data-clue-style="ribbon" aria-hidden="true"><span class="token" data-color="menthe"><i></i></span></span>
+          <span class="clue-sample" data-clue-style="ribbon" aria-hidden="true"><span class="token" data-color="menthe" data-letter="M"><i></i></span></span>
           <span>Ribbon</span>
         </label><label class="settings-choice">
           <input type="radio" name="clue-style" value="black">
-          <span class="clue-sample" data-clue-style="black" aria-hidden="true"><span class="token" data-color="menthe"><i></i></span></span>
+          <span class="clue-sample" data-clue-style="black" aria-hidden="true"><span class="token" data-color="menthe" data-letter="M"><i></i></span></span>
           <span>Black</span>
         </label><label class="settings-choice">
           <input type="radio" name="clue-style" value="gray">
-          <span class="clue-sample" data-clue-style="gray" aria-hidden="true"><span class="token" data-color="menthe"><i></i></span></span>
+          <span class="clue-sample" data-clue-style="gray" aria-hidden="true"><span class="token" data-color="menthe" data-letter="M"><i></i></span></span>
           <span>Grey</span>
         </label><label class="settings-choice">
           <input type="radio" name="clue-style" value="gold">
-          <span class="clue-sample" data-clue-style="gold" aria-hidden="true"><span class="token" data-color="menthe"><i></i></span></span>
+          <span class="clue-sample" data-clue-style="gold" aria-hidden="true"><span class="token" data-color="menthe" data-letter="M"><i></i></span></span>
           <span>Gold</span>
         </label>
       </div>
@@ -145,15 +282,9 @@
         </label>
       </div>
     </fieldset>
-    <section class="settings-group" aria-labelledby="language-title">
-      <h3 id="language-title">Language</h3>
-      <div class="settings-options">
-        <a class="settings-choice" data-language="fr" href="../../../jouer/relais-croises/" lang="fr" hreflang="fr">Français</a><a class="settings-choice" data-language="en" href="./" lang="en" hreflang="en" aria-current="true">English</a>
-      </div>
-    </section>
     <section class="settings-group" aria-labelledby="progress-title">
       <h3 id="progress-title">Progress</h3>
-      <p id="reset-progress-help">Hold the button for 3 seconds to clear solved puzzles and drafts in this browser.</p>
+      <p id="reset-progress-help">Hold the button for 3 seconds to clear solved puzzles, drafts and achievements in this browser.</p>
       <button class="button button-outline reset-progress" type="button" data-reset-progress aria-describedby="reset-progress-help">
         <span>Reset progress</span>
       </button>
