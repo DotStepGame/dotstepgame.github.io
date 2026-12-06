@@ -1,0 +1,162 @@
+import { puzzles, tableProgress, tutorials } from "./campaign.js";
+import { achievementStorageKey, progressGeneration } from "./engine.js";
+
+const badge = (id, icon, tone, fr, en, earns) => ({ id, icon, tone, fr, en, earns });
+const has = (levels, key) => levels.some(level => level[key]?.flat().length);
+
+export const achievementTints = {
+  violet: "#c5afff",
+  mint: "#8bf1bf",
+  rose: "#ffa3b9",
+  gold: "#ffdf85",
+  blue: "#a1d9ff",
+  silver: "#d0deef",
+  copper: "#f6ba9b",
+};
+
+export const achievementGroups = [
+  {
+    fr: "Les premiers pas", en: "First Steps",
+    badges: [
+      badge("tutorial", 0, "violet",
+        ["Vous avez les bases !", "Terminer le tutoriel."],
+        ["You've Got the Basics!", "Finish the tutorial."], state => state.tutorialDone),
+      badge("first-step", 1, "mint",
+        ["Premier pas", "Résoudre un premier niveau hors tutoriel."],
+        ["First Step", "Solve your first puzzle outside the tutorial."], state => state.campaign.length > 0),
+      badge("expert", 2, "violet",
+        ["La patte de l’expert", "Résoudre un premier niveau Expert."],
+        ["Expert Touch", "Solve your first Expert puzzle."], state => state.solved.some(level => level.difficulty === "Expert")),
+      badge("hardcore", 3, "rose",
+        ["Même pas mal !", "Résoudre un premier niveau Hardcore."],
+        ["Didn't Even Hurt!", "Solve your first Hardcore puzzle."], state => state.solved.some(level => level.difficulty === "Hardcore")),
+      badge("chronology", 4, "gold",
+        ["Retour vers le futur", "Résoudre un premier niveau avec des clichés désordonnés."],
+        ["Back to the Future", "Solve your first puzzle with shuffled photos."], state => state.solved.some(level => level.mode === "chronology")),
+    ],
+  },
+  {
+    fr: "Les mécaniques", en: "Mechanics",
+    badges: [
+      badge("detective", 5, "blue",
+        ["Enquêteur", "Résoudre un premier niveau avec quatre photos, dont une illisible."],
+        ["Detective", "Solve your first four-photo puzzle with an unreadable photo."], state => state.solved.some(level => level.clues.length === 4 && level.missingPhoto !== undefined)),
+      badge("portal", 6, "violet",
+        ["Stargate", "Résoudre un premier niveau avec un portail."],
+        ["Stargate", "Solve your first puzzle with a portal."], state => has(state.solved, "portals")),
+      badge("anchor", 7, "mint",
+        ["Ancré à ton port", "Résoudre un premier niveau avec une ancre."],
+        ["Dropping Anchor", "Solve your first puzzle with an anchor."], state => has(state.solved, "anchors")),
+      badge("fire", 3, "rose",
+        ["Ça sent le roussi", "Résoudre un premier niveau avec des cases en feu."],
+        ["Playing with Fire", "Solve your first puzzle with burning squares."], state => has(state.solved, "burns")),
+      badge("jump", 8, "gold",
+        ["Kangourou", "Résoudre un premier niveau avec un saut."],
+        ["Kangaroo", "Solve your first puzzle with a jump."], state => state.solved.some(level => level.jumps || level.jumpTotal > 0)),
+    ],
+  },
+  {
+    fr: "L’exploration", en: "Exploration",
+    badges: [
+      badge("cartographer", 9, "blue",
+        ["Cartographe", "Résoudre au moins un niveau dans chaque tableau."],
+        ["Cartographer", "Solve at least one puzzle in each set."], state => state.sets.every(set => set.solved > 0)),
+      badge("no-sweat", 10, "mint",
+        ["Sans pression", "Terminer un tableau Zen."],
+        ["No Sweat", "Finish a Zen set."], state => state.sets.some(set => set.done && set.mode === "zen")),
+      badge("classic", 11, "violet",
+        ["Classique, mais classe", "Terminer un tableau Classique."],
+        ["Classic with Class", "Finish a Classic set."], state => state.sets.some(set => set.done && set.mode === "classic")),
+      badge("six-for-six", 12, "gold",
+        ["Six sur six", "Terminer un tableau de six niveaux."],
+        ["Six for Six", "Finish a set with six puzzles."], state => state.sets.some(set => set.done && set.size === 6)),
+    ],
+  },
+  {
+    fr: "La persévérance", en: "Perseverance",
+    badges: [
+      badge("clean-slate", 13, "silver",
+        ["On efface tout !", "Recommencer un niveau puis le résoudre."],
+        ["Clean Slate", "Restart a puzzle and then solve it."], state => state.restarted),
+      badge("fresh-eyes", 14, "copper",
+        ["À tête reposée", "Résoudre un niveau que tu viens de reprendre."],
+        ["Fresh Eyes", "Solve a puzzle you just resumed."], state => state.resumed),
+    ],
+  },
+  {
+    fr: "Les paliers de progression", en: "Milestones",
+    badges: [
+      [10, "silver", "Sur la bonne voie", "On the Right Track"],
+      [20, "mint", "Ça roule !", "On a Roll"],
+      [30, "blue", "La logique dans la peau", "Wired for Logic"],
+      [40, "violet", "Rien ne m’arrête", "Unstoppable"],
+      [50, "gold", "Un point, c’est tout", "Dot and Done"],
+      [60, "copper", "L’œil aiguisé", "Sharp Eye"],
+      [70, "rose", "Au-delà du cadre", "Beyond the Frame"],
+    ].map(([count, tone, fr, en]) => ({
+      ...badge(`milestone-${count}`, null, tone,
+        [fr, `Résoudre ${count} niveaux différents.`],
+        [en, `Solve ${count} different puzzles.`], state => state.solved.length >= count),
+      milestone: count,
+    })),
+  },
+  {
+    fr: "Les grands succès", en: "Mastery",
+    badges: [
+      badge("nirvana", 15, "mint",
+        ["Le Nirvana", "Terminer tous les tableaux Zen."],
+        ["Nirvana", "Finish all Zen sets."], state => state.allSets("zen")),
+      badge("instant-classic", 16, "violet",
+        ["Un grand classique", "Terminer tous les tableaux Classique."],
+        ["An Instant Classic", "Finish all Classic sets."], state => state.allSets("classic")),
+      badge("off-path", 17, "gold",
+        ["Hors programme", "Terminer tous les tableaux Bonus."],
+        ["Off the Beaten Path", "Finish all Bonus sets."], state => state.allSets("bonus")),
+      badge("still-alive", 18, "rose",
+        ["Même pas mort", "Terminer tous les tableaux Hardcore."],
+        ["Still Alive", "Finish all Hardcore sets."], state => state.allSets("hardcore")),
+      badge("dot-master", 19, "gold",
+        ["DotMaster", "Terminer tous les tableaux du jeu."],
+        ["DotMaster", "Finish every set in the game."], state => state.allSets()),
+    ],
+  },
+];
+
+export const achievements = achievementGroups.flatMap(group => group.badges);
+
+export function eligibleAchievements(progress, sets = tableProgress(progress)) {
+  const completed = puzzle => progress.get(puzzle.id)?.completed;
+  const solved = puzzles.filter(completed);
+  const state = {
+    solved,
+    campaign: solved.filter(level => !tutorials.includes(level)),
+    sets,
+    tutorialDone: tutorials.every(completed),
+    restarted: solved.some(level => progress.get(level.id).feats?.restarted),
+    resumed: solved.some(level => progress.get(level.id).feats?.resumed),
+    allSets(mode) {
+      const required = mode ? sets.filter(set => set.mode === mode) : sets;
+      return required.length > 0 && required.every(set => set.done);
+    },
+  };
+  return achievements.filter(item => item.earns(state));
+}
+
+export function collectAchievements(progress, sets) {
+  const generation = progressGeneration();
+  const key = achievementStorageKey(generation);
+  let saved;
+  try {
+    saved = JSON.parse(localStorage.getItem(key));
+  } catch {
+    // The collection can still use the progress available on this page.
+  }
+  const previous = new Set(Array.isArray(saved) ? saved : []);
+  const eligible = eligibleAchievements(progress, sets);
+  const earned = new Set(eligible.map(item => item.id));
+  const added = eligible.filter(item => !previous.has(item.id));
+  if ((added.length || previous.size !== earned.size) && generation === progressGeneration()) {
+    try { localStorage.setItem(key, JSON.stringify([...earned])); } catch {}
+  }
+  return { earned, added };
+}
