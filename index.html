@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-hand="right" data-clue-style="ribbon" data-colored-ribbon="false">
+<html lang="fr" data-hand="right" data-clue-style="ribbon" data-colored-ribbon="false" data-clear-color-shortcut="false">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,10 +7,10 @@
   <meta name="description" content="DotStep, un jeu de logique en couleurs. Compare les photos et retrouve chaque déplacement.">
   <title>DotStep</title>
   <link rel="alternate" hreflang="fr" href="./"><link rel="alternate" hreflang="en" href="en/">
-  <link rel="icon" type="image/png" href="./assets/ecc98caed8/icon.png">
-  <link rel="stylesheet" href="./assets/ecc98caed8/styles.css">
-  <link rel="stylesheet" href="./assets/ecc98caed8/signature.css">
-  <script type="module" src="./assets/ecc98caed8/app.js"></script>
+  <link rel="icon" type="image/png" href="./assets/6bcde0b6d4/icon.png">
+  <link rel="stylesheet" href="./assets/6bcde0b6d4/styles.css">
+  <link rel="stylesheet" href="./assets/6bcde0b6d4/signature.css">
+  <script type="module" src="./assets/6bcde0b6d4/app.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -21,8 +21,12 @@
       </a>
       <nav aria-label="Navigation principale">
         <a href="./#mondes">Tableaux</a>
-        <button class="button button-outline" id="open-settings" type="button" aria-haspopup="dialog">Réglages</button>
-        <button class="button button-outline" id="open-rules" type="button" aria-haspopup="dialog">Règles</button>
+        <button class="button button-outline nav-button" id="open-settings" type="button" aria-haspopup="dialog">
+          <span class="nav-icon nav-nut" aria-hidden="true"></span>Réglages
+        </button>
+        <button class="button button-outline nav-button" id="open-rules" type="button" aria-haspopup="dialog">
+          <span class="nav-icon nav-book" aria-hidden="true"></span>Règles
+        </button>
       </nav>
     </div>
   </header>
@@ -35,368 +39,775 @@
       <p class="intro-copy">Compare les clichés et retrouve les cases manquantes, un pas à la fois.</p>
       <div class="intro-actions">
         <a class="button button-primary" data-start href="./jouer/tutoriel/">Commencer le tutoriel</a>
-        <a class="button button-outline" href="#mondes">Voir les tableaux</a>
       </div>
     </section>
-    <section class="panel lesson-panel" id="apprendre" aria-labelledby="lessons-title">
-      <header class="section-heading">
+    <section class="panel lesson-panel panel-framed panel-tutorial" id="apprendre" aria-labelledby="lessons-title">
+      <header class="section-heading lesson-heading">
         <h2 id="lessons-title">Apprendre à jouer</h2>
-        <span class="progress-label" data-lesson-progress>0/3 résolus</span>
+        <div class="lesson-status">
+          <span class="panel-label">Tutoriel</span>
+          <span class="progress-label" data-lesson-progress>0/3 résolus</span>
+        </div>
       </header>
-      <ol class="level-list lesson-list"><li><a class="level-card" data-level-link="tutoriel" href="./jouer/tutoriel/">
+      <ol class="level-list lesson-list"><li class="level-card">
     <span class="lesson-number" aria-label="Étape 1">1</span>
     <span class="level-caption">
       <strong>Les cases manquantes</strong>
       <span>Placer un jeton · 4 × 4 · 2 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="un-pas" href="./jouer/un-pas/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="tutoriel" href="./jouer/tutoriel/" aria-label="Jouer · Les cases manquantes">Jouer</a>
+      <a class="level-check" href="./jouer/tutoriel/?solution" aria-label="Voir la solution de Les cases manquantes" title="Voir la solution de Les cases manquantes" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     <span class="lesson-number" aria-label="Étape 2">2</span>
     <span class="level-caption">
       <strong>Un pas à la fois</strong>
       <span>Suivre un déplacement · 4 × 4 · 2 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="trois-cliches" href="./jouer/trois-cliches/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="un-pas" href="./jouer/un-pas/" aria-label="Jouer · Un pas à la fois">Jouer</a>
+      <a class="level-check" href="./jouer/un-pas/?solution" aria-label="Voir la solution de Un pas à la fois" title="Voir la solution de Un pas à la fois" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     <span class="lesson-number" aria-label="Étape 3">3</span>
     <span class="level-caption">
       <strong>Entre deux clichés</strong>
       <span>Garder des hypothèses · 4 × 4 · 3 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li></ol>
+    <span class="level-actions">
+      <a class="level-action" data-level-link="trois-cliches" href="./jouer/trois-cliches/" aria-label="Jouer · Entre deux clichés">Jouer</a>
+      <a class="level-check" href="./jouer/trois-cliches/?solution" aria-label="Voir la solution de Entre deux clichés" title="Voir la solution de Entre deux clichés" hidden>✓</a>
+    </span>
+  </li></ol>
     </section>
   </div>
   <section class="worlds" id="mondes" aria-labelledby="worlds-title">
-    <header class="section-heading">
+    <header class="section-heading worlds-heading">
       <h2 id="worlds-title">Les mondes</h2>
-      <span class="progress-label" data-world-progress>0/42 résolus</span>
+      <div class="world-counts" aria-live="polite">
+        <p class="world-total" aria-atomic="true">
+          <strong data-level-progress>0/54</strong>
+          <span>niveaux résolus</span>
+        </p>
+        <p class="world-total world-total-completed" aria-atomic="true">
+          <strong data-world-progress>0/14</strong>
+          <span>mondes complétés</span>
+        </p>
+      </div>
     </header>
+    <div class="world-filters" role="group" aria-label="Filtrer les mondes">
+      <button class="panel-label world-filter panel-all" type="button" data-world-filter="all" aria-pressed="true">Tout</button><button class="panel-label world-filter panel-classic" type="button" data-world-filter="classic" aria-pressed="false">Classique</button><button class="panel-label world-filter panel-zen" type="button" data-world-filter="zen" aria-pressed="false">Zen</button><button class="panel-label world-filter panel-hardcore" type="button" data-world-filter="hardcore" aria-pressed="false">Hardcore</button><button class="panel-label world-filter panel-bonus" type="button" data-world-filter="bonus" aria-pressed="false">Bonus</button>
+    </div>
     <div class="world-grid">
-      <section class="panel world-panel" id="rebonds" aria-labelledby="world-rebonds">
-          <header><h3 id="world-rebonds">Les rebonds</h3><p>Deux clichés pour reconstituer un déplacement. Les grilles passent de quatre à six couleurs.</p></header>
-          <ol class="level-list"><li><a class="level-card" data-level-link="premier-tirage" href="./jouer/premier-tirage/">
+      <section class="panel world-panel panel-framed panel-zen" id="rebonds" aria-labelledby="world-rebonds">
+          <header>
+            <div class="world-heading">
+              <div class="world-title">
+                <h3 id="world-rebonds">Les rebonds</h3>
+                <span class="world-progress" data-world-count title="niveaux résolus">0/3</span>
+              </div>
+              <span class="panel-label">Zen</span>
+            </div>
+            <p>Deux clichés pour reconstituer un déplacement. Les grilles passent de quatre à six couleurs.</p>
+          </header>
+          <ol class="level-list"><li class="level-card">
     
     <span class="level-caption">
       <strong>Premier tirage</strong>
       <span>Facile · 4 × 4 · 2 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="pas-de-cote" href="./jouer/pas-de-cote/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="premier-tirage" href="./jouer/premier-tirage/" aria-label="Jouer · Premier tirage">Jouer</a>
+      <a class="level-check" href="./jouer/premier-tirage/?solution" aria-label="Voir la solution de Premier tirage" title="Voir la solution de Premier tirage" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Pas de côté</strong>
       <span>Facile · 4 × 4 · 2 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="contrejour" href="./jouer/contrejour/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="pas-de-cote" href="./jouer/pas-de-cote/" aria-label="Jouer · Pas de côté">Jouer</a>
+      <a class="level-check" href="./jouer/pas-de-cote/?solution" aria-label="Voir la solution de Pas de côté" title="Voir la solution de Pas de côté" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Contrejour</strong>
       <span>Intermédiaire · 6 × 6 · 2 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li></ol>
-        </section><section class="panel world-panel" id="rafale" aria-labelledby="world-rafale">
-          <header><h3 id="world-rafale">En rafale</h3><p>Trois clichés à comparer. Chaque jeton de la photo centrale doit être à un pas des deux autres.</p></header>
-          <ol class="level-list"><li><a class="level-card" data-level-link="le-file" href="./jouer/le-file/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="contrejour" href="./jouer/contrejour/" aria-label="Jouer · Contrejour">Jouer</a>
+      <a class="level-check" href="./jouer/contrejour/?solution" aria-label="Voir la solution de Contrejour" title="Voir la solution de Contrejour" hidden>✓</a>
+    </span>
+  </li></ol>
+        </section><section class="panel world-panel panel-framed panel-zen" id="rafale" aria-labelledby="world-rafale">
+          <header>
+            <div class="world-heading">
+              <div class="world-title">
+                <h3 id="world-rafale">En rafale</h3>
+                <span class="world-progress" data-world-count title="niveaux résolus">0/3</span>
+              </div>
+              <span class="panel-label">Zen</span>
+            </div>
+            <p>Trois clichés à comparer. Chaque jeton de la photo centrale doit être à un pas des deux autres.</p>
+          </header>
+          <ol class="level-list"><li class="level-card">
     
     <span class="level-caption">
       <strong>Le filé</strong>
       <span>Intermédiaire · 6 × 6 · 3 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="trois-temps" href="./jouer/trois-temps/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="le-file" href="./jouer/le-file/" aria-label="Jouer · Le filé">Jouer</a>
+      <a class="level-check" href="./jouer/le-file/?solution" aria-label="Voir la solution de Le filé" title="Voir la solution de Le filé" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Trois temps</strong>
       <span>Difficile · 6 × 6 · 3 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="dernier-flash" href="./jouer/dernier-flash/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="trois-temps" href="./jouer/trois-temps/" aria-label="Jouer · Trois temps">Jouer</a>
+      <a class="level-check" href="./jouer/trois-temps/?solution" aria-label="Voir la solution de Trois temps" title="Voir la solution de Trois temps" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Dernier flash</strong>
       <span>Expert · 6 × 6 · 3 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li></ol>
+    <span class="level-actions">
+      <a class="level-action" data-level-link="dernier-flash" href="./jouer/dernier-flash/" aria-label="Jouer · Dernier flash">Jouer</a>
+      <a class="level-check" href="./jouer/dernier-flash/?solution" aria-label="Voir la solution de Dernier flash" title="Voir la solution de Dernier flash" hidden>✓</a>
+    </span>
+  </li></ol>
         </section><section class="panel world-panel world-panel-wide" id="transit" aria-labelledby="world-transit">
-          <header><h3 id="world-transit">Transit de nuit</h3><p>Suis les trajectoires dans la palette, repère les cases occupées et retrouve la photo illisible.</p></header>
-          <ol class="level-list" style="--level-rows: 3"><li><a class="level-card" data-level-link="correspondance" href="./jouer/correspondance/">
+          <header>
+            <div class="world-heading">
+              <div class="world-title">
+                <h3 id="world-transit">Transit de nuit</h3>
+                <span class="world-progress" data-world-count title="niveaux résolus">0/6</span>
+              </div>
+              
+            </div>
+            <p>Suis les trajectoires dans la palette, repère les cases occupées et retrouve la photo illisible.</p>
+          </header>
+          <ol class="level-list" style="--level-rows: 3"><li class="level-card">
     
     <span class="level-caption">
       <strong>Dernière correspondance</strong>
       <span>Expert · 8 × 8 · 3 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="ombres" href="./jouer/ombres/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="correspondance" href="./jouer/correspondance/" aria-label="Jouer · Dernière correspondance">Jouer</a>
+      <a class="level-check" href="./jouer/correspondance/?solution" aria-label="Voir la solution de Dernière correspondance" title="Voir la solution de Dernière correspondance" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Les ombres du quai</strong>
       <span>Expert · 8 × 8 · 3 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="cameras" href="./jouer/cameras/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="ombres" href="./jouer/ombres/" aria-label="Jouer · Les ombres du quai">Jouer</a>
+      <a class="level-check" href="./jouer/ombres/?solution" aria-label="Voir la solution de Les ombres du quai" title="Voir la solution de Les ombres du quai" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Caméras croisées</strong>
       <span>Expert · 8 × 8 · 3 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="feux-du-quai" href="./jouer/feux-du-quai/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="cameras" href="./jouer/cameras/" aria-label="Jouer · Caméras croisées">Jouer</a>
+      <a class="level-check" href="./jouer/cameras/?solution" aria-label="Voir la solution de Caméras croisées" title="Voir la solution de Caméras croisées" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Les feux du quai</strong>
       <span>Expert · 8 × 8 · 3 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="badge-dans-la-foule" href="./jouer/badge-dans-la-foule/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="feux-du-quai" href="./jouer/feux-du-quai/" aria-label="Jouer · Les feux du quai">Jouer</a>
+      <a class="level-check" href="./jouer/feux-du-quai/?solution" aria-label="Voir la solution de Les feux du quai" title="Voir la solution de Les feux du quai" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Un badge dans la foule</strong>
       <span>Expert · 8 × 8 · 3 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="cliche-fantome" href="./jouer/cliche-fantome/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="badge-dans-la-foule" href="./jouer/badge-dans-la-foule/" aria-label="Jouer · Un badge dans la foule">Jouer</a>
+      <a class="level-check" href="./jouer/badge-dans-la-foule/?solution" aria-label="Voir la solution de Un badge dans la foule" title="Voir la solution de Un badge dans la foule" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Cliché fantôme</strong>
       <span>Expert · 6 × 6 · 4 photos · 1 illisible</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li></ol>
-        </section><section class="panel world-panel" id="ancres" aria-labelledby="world-ancres">
-          <header><h3 id="world-ancres">Points d’ancrage</h3><p>Déduis quels jetons gardent leur case d’un cliché au suivant.</p></header>
-          <ol class="level-list"><li><a class="level-card" data-level-link="temps-d-arret" href="./jouer/temps-d-arret/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="cliche-fantome" href="./jouer/cliche-fantome/" aria-label="Jouer · Cliché fantôme">Jouer</a>
+      <a class="level-check" href="./jouer/cliche-fantome/?solution" aria-label="Voir la solution de Cliché fantôme" title="Voir la solution de Cliché fantôme" hidden>✓</a>
+    </span>
+  </li></ol>
+        </section><section class="panel world-panel panel-framed panel-zen" id="raccourcis" aria-labelledby="world-raccourcis">
+          <header>
+            <div class="world-heading">
+              <div class="world-title">
+                <h3 id="world-raccourcis">Raccourcis</h3>
+                <span class="world-progress" data-world-count title="niveaux résolus">0/3</span>
+              </div>
+              <span class="panel-label">Zen</span>
+            </div>
+            <p>Suis les jetons d’un bord à l’autre. Commence par un portail, puis reconstitue des trajets sur trois clichés.</p>
+          </header>
+          <ol class="level-list"><li class="level-card">
+    
+    <span class="level-caption">
+      <strong>D’un bord à l’autre</strong>
+      <span>Facile · 4 × 4 · 2 photos</span>
+    </span>
+    <span class="level-actions">
+      <a class="level-action" data-level-link="d-un-bord-a-l-autre" href="./jouer/d-un-bord-a-l-autre/" aria-label="Jouer · D’un bord à l’autre">Jouer</a>
+      <a class="level-check" href="./jouer/d-un-bord-a-l-autre/?solution" aria-label="Voir la solution de D’un bord à l’autre" title="Voir la solution de D’un bord à l’autre" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
+    
+    <span class="level-caption">
+      <strong>Deux sorties</strong>
+      <span>Intermédiaire · 6 × 6 · 2 photos</span>
+    </span>
+    <span class="level-actions">
+      <a class="level-action" data-level-link="deux-sorties" href="./jouer/deux-sorties/" aria-label="Jouer · Deux sorties">Jouer</a>
+      <a class="level-check" href="./jouer/deux-sorties/?solution" aria-label="Voir la solution de Deux sorties" title="Voir la solution de Deux sorties" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
+    
+    <span class="level-caption">
+      <strong>Porte tournante</strong>
+      <span>Difficile · 6 × 6 · 3 photos</span>
+    </span>
+    <span class="level-actions">
+      <a class="level-action" data-level-link="porte-tournante" href="./jouer/porte-tournante/" aria-label="Jouer · Porte tournante">Jouer</a>
+      <a class="level-check" href="./jouer/porte-tournante/?solution" aria-label="Voir la solution de Porte tournante" title="Voir la solution de Porte tournante" hidden>✓</a>
+    </span>
+  </li></ol>
+        </section><section class="panel world-panel panel-framed panel-zen" id="ancres" aria-labelledby="world-ancres">
+          <header>
+            <div class="world-heading">
+              <div class="world-title">
+                <h3 id="world-ancres">Points d’ancrage</h3>
+                <span class="world-progress" data-world-count title="niveaux résolus">0/3</span>
+              </div>
+              <span class="panel-label">Zen</span>
+            </div>
+            <p>Déduis quels jetons gardent leur case d’un cliché au suivant.</p>
+          </header>
+          <ol class="level-list"><li class="level-card">
     
     <span class="level-caption">
       <strong>Un temps d’arrêt</strong>
       <span>Facile · 4 × 4 · 2 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="points-fixes" href="./jouer/points-fixes/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="temps-d-arret" href="./jouer/temps-d-arret/" aria-label="Jouer · Un temps d’arrêt">Jouer</a>
+      <a class="level-check" href="./jouer/temps-d-arret/?solution" aria-label="Voir la solution de Un temps d’arrêt" title="Voir la solution de Un temps d’arrêt" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Points fixes</strong>
       <span>Intermédiaire · 6 × 6 · 2 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="lignes-d-attache" href="./jouer/lignes-d-attache/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="points-fixes" href="./jouer/points-fixes/" aria-label="Jouer · Points fixes">Jouer</a>
+      <a class="level-check" href="./jouer/points-fixes/?solution" aria-label="Voir la solution de Points fixes" title="Voir la solution de Points fixes" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Lignes d’attache</strong>
       <span>Difficile · 6 × 6 · 3 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li></ol>
+    <span class="level-actions">
+      <a class="level-action" data-level-link="lignes-d-attache" href="./jouer/lignes-d-attache/" aria-label="Jouer · Lignes d’attache">Jouer</a>
+      <a class="level-check" href="./jouer/lignes-d-attache/?solution" aria-label="Voir la solution de Lignes d’attache" title="Voir la solution de Lignes d’attache" hidden>✓</a>
+    </span>
+  </li></ol>
         </section><section class="panel world-panel" id="portails" aria-labelledby="world-portails">
-          <header><h3 id="world-portails">Passages</h3><p>Reconstitue les trajets à travers un, deux puis trois portails.</p></header>
-          <ol class="level-list"><li><a class="level-card" data-level-link="seuil" href="./jouer/seuil/">
+          <header>
+            <div class="world-heading">
+              <div class="world-title">
+                <h3 id="world-portails">Passages</h3>
+                <span class="world-progress" data-world-count title="niveaux résolus">0/3</span>
+              </div>
+              
+            </div>
+            <p>Reconstitue les trajets à travers un, deux puis trois portails.</p>
+          </header>
+          <ol class="level-list"><li class="level-card">
     
     <span class="level-caption">
       <strong>Le seuil</strong>
       <span>Expert · 8 × 8 · 3 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="bifurcation" href="./jouer/bifurcation/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="seuil" href="./jouer/seuil/" aria-label="Jouer · Le seuil">Jouer</a>
+      <a class="level-check" href="./jouer/seuil/?solution" aria-label="Voir la solution de Le seuil" title="Voir la solution de Le seuil" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Bifurcation</strong>
       <span>Expert · 8 × 8 · 3 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="relais-croises" href="./jouer/relais-croises/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="bifurcation" href="./jouer/bifurcation/" aria-label="Jouer · Bifurcation">Jouer</a>
+      <a class="level-check" href="./jouer/bifurcation/?solution" aria-label="Voir la solution de Bifurcation" title="Voir la solution de Bifurcation" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Relais croisés</strong>
       <span>Expert · 8 × 8 · 3 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li></ol>
+    <span class="level-actions">
+      <a class="level-action" data-level-link="relais-croises" href="./jouer/relais-croises/" aria-label="Jouer · Relais croisés">Jouer</a>
+      <a class="level-check" href="./jouer/relais-croises/?solution" aria-label="Voir la solution de Relais croisés" title="Voir la solution de Relais croisés" hidden>✓</a>
+    </span>
+  </li></ol>
+        </section><section class="panel world-panel" id="escales" aria-labelledby="world-escales">
+          <header>
+            <div class="world-heading">
+              <div class="world-title">
+                <h3 id="world-escales">Escales</h3>
+                <span class="world-progress" data-world-count title="niveaux résolus">0/3</span>
+              </div>
+              
+            </div>
+            <p>Suis les jetons à travers les portails et déduis où les ancres les retiennent au cliché suivant.</p>
+          </header>
+          <ol class="level-list"><li class="level-card">
+    
+    <span class="level-caption">
+      <strong>Courte escale</strong>
+      <span>Intermédiaire · 4 × 4 · 2 photos</span>
+    </span>
+    <span class="level-actions">
+      <a class="level-action" data-level-link="courte-escale" href="./jouer/courte-escale/" aria-label="Jouer · Courte escale">Jouer</a>
+      <a class="level-check" href="./jouer/courte-escale/?solution" aria-label="Voir la solution de Courte escale" title="Voir la solution de Courte escale" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
+    
+    <span class="level-caption">
+      <strong>Relais fixe</strong>
+      <span>Difficile · 6 × 6 · 3 photos</span>
+    </span>
+    <span class="level-actions">
+      <a class="level-action" data-level-link="relais-fixe" href="./jouer/relais-fixe/" aria-label="Jouer · Relais fixe">Jouer</a>
+      <a class="level-check" href="./jouer/relais-fixe/?solution" aria-label="Voir la solution de Relais fixe" title="Voir la solution de Relais fixe" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
+    
+    <span class="level-caption">
+      <strong>Point de bascule</strong>
+      <span>Expert · 8 × 8 · 3 photos</span>
+    </span>
+    <span class="level-actions">
+      <a class="level-action" data-level-link="point-de-bascule" href="./jouer/point-de-bascule/" aria-label="Jouer · Point de bascule">Jouer</a>
+      <a class="level-check" href="./jouer/point-de-bascule/?solution" aria-label="Voir la solution de Point de bascule" title="Voir la solution de Point de bascule" hidden>✓</a>
+    </span>
+  </li></ol>
         </section><section class="panel world-panel world-panel-wide" id="confluences" aria-labelledby="world-confluences">
-          <header><h3 id="world-confluences">Confluences</h3><p>Croise les trajectoires, les ancres, les portails et les badges. Deux séries ont un cliché illisible.</p></header>
-          <ol class="level-list" style="--level-rows: 3"><li><a class="level-card" data-level-link="bords-croises" href="./jouer/bords-croises/">
+          <header>
+            <div class="world-heading">
+              <div class="world-title">
+                <h3 id="world-confluences">Confluences</h3>
+                <span class="world-progress" data-world-count title="niveaux résolus">0/6</span>
+              </div>
+              
+            </div>
+            <p>Croise les trajectoires, les ancres, les portails et les badges. Deux séries ont un cliché illisible.</p>
+          </header>
+          <ol class="level-list" style="--level-rows: 3"><li class="level-card">
     
     <span class="level-caption">
       <strong>Bords croisés</strong>
       <span>Expert · 6 × 6 · 3 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="a-contretemps" href="./jouer/a-contretemps/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="bords-croises" href="./jouer/bords-croises/" aria-label="Jouer · Bords croisés">Jouer</a>
+      <a class="level-check" href="./jouer/bords-croises/?solution" aria-label="Voir la solution de Bords croisés" title="Voir la solution de Bords croisés" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>À contretemps</strong>
       <span>Expert · 8 × 8 · 3 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="angles-morts" href="./jouer/angles-morts/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="a-contretemps" href="./jouer/a-contretemps/" aria-label="Jouer · À contretemps">Jouer</a>
+      <a class="level-check" href="./jouer/a-contretemps/?solution" aria-label="Voir la solution de À contretemps" title="Voir la solution de À contretemps" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Angles morts</strong>
       <span>Expert · 8 × 8 · 3 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="coupure" href="./jouer/coupure/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="angles-morts" href="./jouer/angles-morts/" aria-label="Jouer · Angles morts">Jouer</a>
+      <a class="level-check" href="./jouer/angles-morts/?solution" aria-label="Voir la solution de Angles morts" title="Voir la solution de Angles morts" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Coupure</strong>
       <span>Expert · 6 × 6 · 4 photos · 1 illisible</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="contre-courant" href="./jouer/contre-courant/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="coupure" href="./jouer/coupure/" aria-label="Jouer · Coupure">Jouer</a>
+      <a class="level-check" href="./jouer/coupure/?solution" aria-label="Voir la solution de Coupure" title="Voir la solution de Coupure" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Contre-courant</strong>
       <span>Expert · 8 × 8 · 4 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="derniere-image" href="./jouer/derniere-image/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="contre-courant" href="./jouer/contre-courant/" aria-label="Jouer · Contre-courant">Jouer</a>
+      <a class="level-check" href="./jouer/contre-courant/?solution" aria-label="Voir la solution de Contre-courant" title="Voir la solution de Contre-courant" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Dernière image</strong>
       <span>Expert · 6 × 6 · 4 photos · 1 illisible</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li></ol>
+    <span class="level-actions">
+      <a class="level-action" data-level-link="derniere-image" href="./jouer/derniere-image/" aria-label="Jouer · Dernière image">Jouer</a>
+      <a class="level-check" href="./jouer/derniere-image/?solution" aria-label="Voir la solution de Dernière image" title="Voir la solution de Dernière image" hidden>✓</a>
+    </span>
+  </li></ol>
         </section><section class="panel world-panel" id="ligne-de-feu" aria-labelledby="world-ligne-de-feu">
-          <header><h3 id="world-ligne-de-feu">Ligne de feu</h3><p>Une case en feu doit rester vide au cliché suivant. Combine le feu avec les ancres, les portails et un cliché illisible.</p></header>
-          <ol class="level-list"><li><a class="level-card" data-level-link="point-chaud" href="./jouer/point-chaud/">
+          <header>
+            <div class="world-heading">
+              <div class="world-title">
+                <h3 id="world-ligne-de-feu">Ligne de feu</h3>
+                <span class="world-progress" data-world-count title="niveaux résolus">0/3</span>
+              </div>
+              
+            </div>
+            <p>Une case en feu doit rester vide au cliché suivant. Combine le feu avec les ancres, les portails et un cliché illisible.</p>
+          </header>
+          <ol class="level-list"><li class="level-card">
     
     <span class="level-caption">
       <strong>Point chaud</strong>
       <span>Difficile · 6 × 6 · 3 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="contre-feu" href="./jouer/contre-feu/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="point-chaud" href="./jouer/point-chaud/" aria-label="Jouer · Point chaud">Jouer</a>
+      <a class="level-check" href="./jouer/point-chaud/?solution" aria-label="Voir la solution de Point chaud" title="Voir la solution de Point chaud" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Contre-feu</strong>
       <span>Expert · 8 × 8 · 3 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="derniere-braise" href="./jouer/derniere-braise/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="contre-feu" href="./jouer/contre-feu/" aria-label="Jouer · Contre-feu">Jouer</a>
+      <a class="level-check" href="./jouer/contre-feu/?solution" aria-label="Voir la solution de Contre-feu" title="Voir la solution de Contre-feu" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Dernière braise</strong>
       <span>Expert · 8 × 8 · 4 photos · 1 illisible</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li></ol>
+    <span class="level-actions">
+      <a class="level-action" data-level-link="derniere-braise" href="./jouer/derniere-braise/" aria-label="Jouer · Dernière braise">Jouer</a>
+      <a class="level-check" href="./jouer/derniere-braise/?solution" aria-label="Voir la solution de Dernière braise" title="Voir la solution de Dernière braise" hidden>✓</a>
+    </span>
+  </li></ol>
         </section><section class="panel world-panel" id="lignes-de-fracture" aria-labelledby="world-lignes-de-fracture">
-          <header><h3 id="world-lignes-de-fracture">Lignes de fracture</h3><p>Suis les cases fissurées sur trois clichés. Une fois qu’un jeton les a occupées, elles restent vides jusqu’à la fin de la série.</p></header>
-          <ol class="level-list"><li><a class="level-card" data-level-link="premiere-fissure" href="./jouer/premiere-fissure/">
+          <header>
+            <div class="world-heading">
+              <div class="world-title">
+                <h3 id="world-lignes-de-fracture">Lignes de fracture</h3>
+                <span class="world-progress" data-world-count title="niveaux résolus">0/3</span>
+              </div>
+              
+            </div>
+            <p>Suis les cases fissurées sur trois clichés. Une fois qu’un jeton les a occupées, elles restent vides jusqu’à la fin de la série.</p>
+          </header>
+          <ol class="level-list"><li class="level-card">
     
     <span class="level-caption">
       <strong>Première fissure</strong>
       <span>Difficile · 6 × 6 · 3 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="sous-tension" href="./jouer/sous-tension/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="premiere-fissure" href="./jouer/premiere-fissure/" aria-label="Jouer · Première fissure">Jouer</a>
+      <a class="level-check" href="./jouer/premiere-fissure/?solution" aria-label="Voir la solution de Première fissure" title="Voir la solution de Première fissure" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Sous tension</strong>
       <span>Expert · 8 × 8 · 3 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="replique" href="./jouer/replique/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="sous-tension" href="./jouer/sous-tension/" aria-label="Jouer · Sous tension">Jouer</a>
+      <a class="level-check" href="./jouer/sous-tension/?solution" aria-label="Voir la solution de Sous tension" title="Voir la solution de Sous tension" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Réplique</strong>
       <span>Expert · 8 × 8 · 3 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li></ol>
-        </section><section class="panel world-panel world-panel-wide" id="chambre-noire" aria-labelledby="world-chambre-noire">
-          <header><h3 id="world-chambre-noire">Pause photo</h3><p>Deux ou trois clichés à comparer à ton rythme, avec quelques indices de présence ou de déplacement.</p></header>
-          <ol class="level-list" style="--level-rows: 3"><li><a class="level-card" data-level-link="plan-rapproche" href="./jouer/plan-rapproche/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="replique" href="./jouer/replique/" aria-label="Jouer · Réplique">Jouer</a>
+      <a class="level-check" href="./jouer/replique/?solution" aria-label="Voir la solution de Réplique" title="Voir la solution de Réplique" hidden>✓</a>
+    </span>
+  </li></ol>
+        </section><section class="panel world-panel world-panel-wide panel-framed panel-zen" id="chambre-noire" aria-labelledby="world-chambre-noire">
+          <header>
+            <div class="world-heading">
+              <div class="world-title">
+                <h3 id="world-chambre-noire">Pause photo</h3>
+                <span class="world-progress" data-world-count title="niveaux résolus">0/6</span>
+              </div>
+              <span class="panel-label">Zen</span>
+            </div>
+            <p>Deux ou trois clichés à comparer à ton rythme, avec quelques indices de présence ou de déplacement.</p>
+          </header>
+          <ol class="level-list" style="--level-rows: 3"><li class="level-card">
     
     <span class="level-caption">
       <strong>Plan rapproché</strong>
       <span>Facile · 4 × 4 · 3 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="double-exposition" href="./jouer/double-exposition/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="plan-rapproche" href="./jouer/plan-rapproche/" aria-label="Jouer · Plan rapproché">Jouer</a>
+      <a class="level-check" href="./jouer/plan-rapproche/?solution" aria-label="Voir la solution de Plan rapproché" title="Voir la solution de Plan rapproché" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Double exposition</strong>
       <span>Facile · 6 × 6 · 2 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="sur-le-negatif" href="./jouer/sur-le-negatif/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="double-exposition" href="./jouer/double-exposition/" aria-label="Jouer · Double exposition">Jouer</a>
+      <a class="level-check" href="./jouer/double-exposition/?solution" aria-label="Voir la solution de Double exposition" title="Voir la solution de Double exposition" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Sur le négatif</strong>
       <span>Facile · 6 × 6 · 2 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="grain-fin" href="./jouer/grain-fin/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="sur-le-negatif" href="./jouer/sur-le-negatif/" aria-label="Jouer · Sur le négatif">Jouer</a>
+      <a class="level-check" href="./jouer/sur-le-negatif/?solution" aria-label="Voir la solution de Sur le négatif" title="Voir la solution de Sur le négatif" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Grain fin</strong>
       <span>Intermédiaire · 8 × 8 · 2 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="trainee-de-lumiere" href="./jouer/trainee-de-lumiere/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="grain-fin" href="./jouer/grain-fin/" aria-label="Jouer · Grain fin">Jouer</a>
+      <a class="level-check" href="./jouer/grain-fin/?solution" aria-label="Voir la solution de Grain fin" title="Voir la solution de Grain fin" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Traînée de lumière</strong>
-      <span>Intermédiaire · 6 × 6 · 3 photos</span>
+      <span>Difficile · 6 × 6 · 3 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="dernier-tirage" href="./jouer/dernier-tirage/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="trainee-de-lumiere" href="./jouer/trainee-de-lumiere/" aria-label="Jouer · Traînée de lumière">Jouer</a>
+      <a class="level-check" href="./jouer/trainee-de-lumiere/?solution" aria-label="Voir la solution de Traînée de lumière" title="Voir la solution de Traînée de lumière" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Dernier tirage</strong>
       <span>Intermédiaire · 8 × 8 · 3 photos</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li></ol>
+    <span class="level-actions">
+      <a class="level-action" data-level-link="dernier-tirage" href="./jouer/dernier-tirage/" aria-label="Jouer · Dernier tirage">Jouer</a>
+      <a class="level-check" href="./jouer/dernier-tirage/?solution" aria-label="Voir la solution de Dernier tirage" title="Voir la solution de Dernier tirage" hidden>✓</a>
+    </span>
+  </li></ol>
         </section><section class="panel world-panel world-panel-wide" id="failles-ouvertes" aria-labelledby="world-failles-ouvertes">
-          <header><h3 id="world-failles-ouvertes">Failles ouvertes</h3><p>Des cases fissurées et plus de place que de jetons. Déduis quelles rangées et colonnes restent vides sur chaque cliché.</p></header>
-          <ol class="level-list" style="--level-rows: 3"><li><a class="level-card" data-level-link="premier-ecart" href="./jouer/premier-ecart/">
+          <header>
+            <div class="world-heading">
+              <div class="world-title">
+                <h3 id="world-failles-ouvertes">Failles ouvertes</h3>
+                <span class="world-progress" data-world-count title="niveaux résolus">0/6</span>
+              </div>
+              
+            </div>
+            <p>Des cases fissurées et plus de place que de jetons. Déduis quelles rangées et colonnes restent vides sur chaque cliché.</p>
+          </header>
+          <ol class="level-list" style="--level-rows: 3"><li class="level-card">
     
     <span class="level-caption">
       <strong>Premier écart</strong>
       <span>Intermédiaire · 5 × 4 · 3 photos · 4 jetons</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="sol-ajoure" href="./jouer/sol-ajoure/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="premier-ecart" href="./jouer/premier-ecart/" aria-label="Jouer · Premier écart">Jouer</a>
+      <a class="level-check" href="./jouer/premier-ecart/?solution" aria-label="Voir la solution de Premier écart" title="Voir la solution de Premier écart" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Sol ajouré</strong>
       <span>Intermédiaire · 5 × 5 · 3 photos · 4 jetons</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="appuis-precaires" href="./jouer/appuis-precaires/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="sol-ajoure" href="./jouer/sol-ajoure/" aria-label="Jouer · Sol ajouré">Jouer</a>
+      <a class="level-check" href="./jouer/sol-ajoure/?solution" aria-label="Voir la solution de Sol ajouré" title="Voir la solution de Sol ajouré" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Appuis précaires</strong>
       <span>Difficile · 6 × 5 · 3 photos · 5 jetons</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="porte-a-faux" href="./jouer/porte-a-faux/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="appuis-precaires" href="./jouer/appuis-precaires/" aria-label="Jouer · Appuis précaires">Jouer</a>
+      <a class="level-check" href="./jouer/appuis-precaires/?solution" aria-label="Voir la solution de Appuis précaires" title="Voir la solution de Appuis précaires" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>En porte-à-faux</strong>
       <span>Expert · 6 × 7 · 3 photos · 5 jetons</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="ligne-de-rupture" href="./jouer/ligne-de-rupture/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="porte-a-faux" href="./jouer/porte-a-faux/" aria-label="Jouer · En porte-à-faux">Jouer</a>
+      <a class="level-check" href="./jouer/porte-a-faux/?solution" aria-label="Voir la solution de En porte-à-faux" title="Voir la solution de En porte-à-faux" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Ligne de rupture</strong>
       <span>Expert · 8 × 7 · 3 photos · 6 jetons</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li><li><a class="level-card" data-level-link="effondrement" href="./jouer/effondrement/">
+    <span class="level-actions">
+      <a class="level-action" data-level-link="ligne-de-rupture" href="./jouer/ligne-de-rupture/" aria-label="Jouer · Ligne de rupture">Jouer</a>
+      <a class="level-check" href="./jouer/ligne-de-rupture/?solution" aria-label="Voir la solution de Ligne de rupture" title="Voir la solution de Ligne de rupture" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
     
     <span class="level-caption">
       <strong>Effondrement</strong>
       <span>Expert · 8 × 8 · 3 photos · 7 jetons</span>
     </span>
-    <span class="level-action">Jouer</span>
-  </a></li></ol>
+    <span class="level-actions">
+      <a class="level-action" data-level-link="effondrement" href="./jouer/effondrement/" aria-label="Jouer · Effondrement">Jouer</a>
+      <a class="level-check" href="./jouer/effondrement/?solution" aria-label="Voir la solution de Effondrement" title="Voir la solution de Effondrement" hidden>✓</a>
+    </span>
+  </li></ol>
+        </section><section class="panel world-panel panel-framed panel-bonus" id="le-sablier" aria-labelledby="world-le-sablier">
+          <header>
+            <div class="world-heading">
+              <div class="world-title">
+                <h3 id="world-le-sablier">Le sablier</h3>
+                <span class="world-progress" data-world-count title="niveaux résolus">0/3</span>
+              </div>
+              <span class="panel-label">Bonus</span>
+            </div>
+            <p>Les jetons sont déjà placés. Retrouve l’ordre des clichés en suivant leurs déplacements.</p>
+          </header>
+          <ol class="level-list"><li class="level-card">
+    
+    <span class="level-caption">
+      <strong>Premier instant</strong>
+      <span>Facile · 4 × 4 · 3 photos</span>
+    </span>
+    <span class="level-actions">
+      <a class="level-action" data-level-link="premier-instant" href="./jouer/premier-instant/" aria-label="Jouer · Premier instant">Jouer</a>
+      <a class="level-check" href="./jouer/premier-instant/?solution" aria-label="Voir la solution de Premier instant" title="Voir la solution de Premier instant" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
+    
+    <span class="level-caption">
+      <strong>Temps suspendu</strong>
+      <span>Intermédiaire · 6 × 6 · 3 photos</span>
+    </span>
+    <span class="level-actions">
+      <a class="level-action" data-level-link="temps-suspendu" href="./jouer/temps-suspendu/" aria-label="Jouer · Temps suspendu">Jouer</a>
+      <a class="level-check" href="./jouer/temps-suspendu/?solution" aria-label="Voir la solution de Temps suspendu" title="Voir la solution de Temps suspendu" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
+    
+    <span class="level-caption">
+      <strong>Le fil du temps</strong>
+      <span>Difficile · 8 × 8 · 3 photos</span>
+    </span>
+    <span class="level-actions">
+      <a class="level-action" data-level-link="fil-du-temps" href="./jouer/fil-du-temps/" aria-label="Jouer · Le fil du temps">Jouer</a>
+      <a class="level-check" href="./jouer/fil-du-temps/?solution" aria-label="Voir la solution de Le fil du temps" title="Voir la solution de Le fil du temps" hidden>✓</a>
+    </span>
+  </li></ol>
+        </section><section class="panel world-panel panel-framed panel-hardcore" id="zone-rouge" aria-labelledby="world-zone-rouge">
+          <header>
+            <div class="world-heading">
+              <div class="world-title">
+                <h3 id="world-zone-rouge">Zone rouge</h3>
+                <span class="world-progress" data-world-count title="niveaux résolus">0/3</span>
+              </div>
+              <span class="panel-label">Hardcore</span>
+            </div>
+            <p>Des indices rares, des règles à croiser et un cliché illisible à reconstituer au dernier tableau.</p>
+          </header>
+          <ol class="level-list"><li class="level-card">
+    
+    <span class="level-caption">
+      <strong>Sous pression</strong>
+      <span>Expert · 8 × 8 · 3 photos · 7 jetons</span>
+    </span>
+    <span class="level-actions">
+      <a class="level-action" data-level-link="sous-pression" href="./jouer/sous-pression/" aria-label="Jouer · Sous pression">Jouer</a>
+      <a class="level-check" href="./jouer/sous-pression/?solution" aria-label="Voir la solution de Sous pression" title="Voir la solution de Sous pression" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
+    
+    <span class="level-caption">
+      <strong>Sans issue</strong>
+      <span>Hardcore · 8 × 8 · 3 photos · 7 jetons</span>
+    </span>
+    <span class="level-actions">
+      <a class="level-action" data-level-link="sans-issue" href="./jouer/sans-issue/" aria-label="Jouer · Sans issue">Jouer</a>
+      <a class="level-check" href="./jouer/sans-issue/?solution" aria-label="Voir la solution de Sans issue" title="Voir la solution de Sans issue" hidden>✓</a>
+    </span>
+  </li><li class="level-card">
+    
+    <span class="level-caption">
+      <strong>Éclipse totale</strong>
+      <span>Hardcore · 8 × 8 · 4 photos · 7 jetons · 1 illisible</span>
+    </span>
+    <span class="level-actions">
+      <a class="level-action" data-level-link="eclipse-totale" href="./jouer/eclipse-totale/" aria-label="Jouer · Éclipse totale">Jouer</a>
+      <a class="level-check" href="./jouer/eclipse-totale/?solution" aria-label="Voir la solution de Éclipse totale" title="Voir la solution de Éclipse totale" hidden>✓</a>
+    </span>
+  </li></ol>
         </section>
     </div>
   </section>
@@ -414,7 +825,7 @@
         <h2 id="rules-title">Comment jouer</h2>
         <form method="dialog"><button class="close-button" aria-label="Fermer les règles">×</button></form>
       </header>
-      <ol class="rules-list"><li>Sur chaque photo, place chaque couleur une fois. Une rangée ou une colonne peut contenir au plus un jeton. Certaines restent vides sur les grilles plus grandes. Un ruban, un fond coloré ou les deux signalent les jetons déjà placés.</li><li>Entre deux photos, chaque couleur bouge d’une case, horizontalement ou verticalement.</li><li>Choisis une couleur et clique sur une case pour l’ajouter. Clique de nouveau pour la retirer. Une même case peut accueillir plusieurs hypothèses.</li><li>Le bouton Vérifier s’active lorsque chaque couleur apparaît une fois par photo, avec au plus un jeton par rangée et par colonne.</li><li>Certains tableaux ajoutent des indices, des mécaniques ou des règles particulières. Ces éléments sont signalés sous les grilles pendant la partie.</li></ol>
+      <ol class="rules-list"><li>Sur chaque photo, place chaque couleur une fois. Une rangée ou une colonne peut contenir au plus un jeton. Certaines restent vides sur les grilles plus grandes. Un ruban, un fond coloré ou les deux signalent les jetons déjà placés.</li><li>Entre deux photos, chaque couleur bouge d’une case, horizontalement ou verticalement.</li><li>Choisis une couleur et clique sur une case pour l’ajouter. Clique de nouveau pour la retirer. Une même case peut accueillir plusieurs hypothèses. Place une croix pour marquer une case vide.</li><li>Le bouton Vérifier s’active lorsque chaque couleur apparaît une fois par photo, avec au plus un jeton par rangée et par colonne.</li><li>Certains tableaux ajoutent des indices, des mécaniques ou des règles particulières. Ces éléments sont signalés sous les grilles pendant la partie.</li></ol>
       <form class="dialog-footer" method="dialog"><button class="button button-primary">Fermer</button></form>
     </div>
   </dialog>
@@ -457,11 +868,28 @@
         <input type="checkbox" name="colored-ribbon"> Ruban sur les fonds colorés
       </label>
     </fieldset>
+    <fieldset class="settings-group">
+      <legend>Raccourcis clavier</legend>
+      <p id="clear-color-help">Maintiens Suppr ou Retour arrière (⌫), puis appuie sur le numéro d’une couleur pour retirer ses jetons placés de tous les clichés.</p>
+      <div class="settings-options">
+        <label class="settings-choice">
+          <input type="checkbox" name="clear-color-shortcut" aria-describedby="clear-color-help"> Activer la suppression par couleur
+        </label>
+      </div>
+    </fieldset>
     <section class="settings-group" aria-labelledby="language-title">
       <h3 id="language-title">Langue</h3>
       <div class="settings-options">
         <a class="settings-choice" data-language="fr" href="./" lang="fr" hreflang="fr" aria-current="true">Français</a><a class="settings-choice" data-language="en" href="en/" lang="en" hreflang="en">English</a>
       </div>
+    </section>
+    <section class="settings-group" aria-labelledby="progress-title">
+      <h3 id="progress-title">Progression</h3>
+      <p id="reset-progress-help">Maintiens le bouton 3 secondes pour effacer tes tableaux résolus et tes parties en cours sur ce navigateur.</p>
+      <button class="button button-outline reset-progress" type="button" data-reset-progress aria-describedby="reset-progress-help">
+        <span>Réinitialiser la progression</span>
+      </button>
+      <p data-reset-progress-status role="status" hidden></p>
     </section>
       <form class="dialog-footer" method="dialog"><button class="button button-primary">Fermer</button></form>
     </div>

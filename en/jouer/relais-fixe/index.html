@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" data-hand="right" data-clue-style="ribbon" data-colored-ribbon="false" data-clear-color-shortcut="false">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1220">
+  <meta name="description" content="DotStep is a colour logic game. Compare the photos and work out where each token moved.">
+  <title>Fixed Relay · DotStep</title>
+  <link rel="alternate" hreflang="fr" href="../../../jouer/relais-fixe/"><link rel="alternate" hreflang="en" href="./">
+  <link rel="icon" type="image/png" href="../../../assets/6bcde0b6d4/icon.png">
+  <link rel="stylesheet" href="../../../assets/6bcde0b6d4/styles.css">
+  <link rel="stylesheet" href="../../../assets/6bcde0b6d4/signature.css">
+  <script type="module" src="../../../assets/6bcde0b6d4/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../" aria-label="DotStep home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>Dot<span class="brand-accent">Step</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="../../#mondes">Puzzles</a>
+        <button class="button button-outline nav-button" id="open-settings" type="button" aria-haspopup="dialog">
+          <span class="nav-icon nav-nut" aria-hidden="true"></span>Settings
+        </button>
+        <button class="button button-outline nav-button" id="open-rules" type="button" aria-haspopup="dialog">
+          <span class="nav-icon nav-book" aria-hidden="true"></span>Rules
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+<main class="page game-page" data-game="relais-fixe" data-photo-count="3">
+  <a class="back-link" href="../../#escales">All puzzles</a>
+  <header class="game-heading">
+    <div>
+      <p class="game-group">Stopovers · Hard</p>
+      <h1>Fixed Relay</h1>
+    </div>
+    <span class="game-format">6 × 6 · 3 photos</span>
+  </header>
+  <p data-loading class="loading">Loading puzzle…</p>
+  <noscript><p class="loading">Enable JavaScript in your browser to play.</p></noscript>
+  <div class="solution-bar" data-solution-bar hidden>
+    <strong>Solution</strong>
+    <a class="button button-outline" href="?rejouer">Replay</a>
+  </div>
+  <div class="game-layout" data-game-content hidden>
+    <div class="play-surface">
+      <section aria-label="Photos" class="board-workspace">
+        <div class="shots" data-shots data-count="3" style="--shots: 3; --board-columns: 6; --board-rows: 6"></div>
+      </section>
+      <section class="panel control-panel" aria-label="Game controls">
+        <h2>Your tokens</h2>
+        <p class="control-copy">Choose a colour, then tap a square. Tap again to remove it.</p>
+        <div class="palette" data-palette role="group" aria-label="Tokens and notes"></div>
+        <div class="edit-actions">
+          <button class="text-button" type="button" data-undo title="Undo (Ctrl + Z or ⌘ + Z)" disabled>Undo</button>
+          <button class="text-button" type="button" data-reset>Start over</button>
+        </div>
+        <div class="validation">
+          <p data-readiness class="readiness"></p>
+          <p data-feedback class="feedback" role="status"></p>
+          <button class="button button-verify" type="button" data-verify disabled>Check</button>
+          <a class="button button-primary" href="../../jouer/point-de-bascule/" data-next hidden>Next puzzle</a>
+          <p class="save-note" data-storage-note hidden>Local saves are unavailable in this browser.</p>
+        </div>
+      </section>
+    </div>
+    <div class="game-guidance">
+      
+      <aside class="clue-guide" aria-labelledby="clue-title">
+    <header class="clue-heading"><h2 id="clue-title">Puzzle clues</h2><p>Follow the tokens through a mix of anchors and portals.</p></header>
+    <ul><li><strong>Anchor.</strong> A token on a blue anchor stays in that square in the next photo, including at a portal entrance.</li><li><strong>Plain anchor.</strong> An anchor with a solid outline can be empty.</li><li><strong>Portal.</strong> The coloured line marks the edge with a portal. A token on that square can reach the portal with the same letter in one step.</li><li><strong>Occupied square.</strong> The dotted outline marks a token present in this photo.</li></ul>
+    <ul class="portal-pairs" aria-label="Portal pairs">
+    <li><span class="portal-key" data-gate="A">A</span> B1 and A4</li></ul>
+  </aside>
+    </div>
+  </div>
+</main>
+  <footer class="page site-footer">
+    <a class="vibe-credit" href="mailto:lemer.guillaume@outlook.fr" lang="fr">
+      <span class="vibe-credit__sparkles" aria-hidden="true"><span></span></span>
+      <span class="vibe-credit__label">Vibe codé par <strong>Guillaume Le Mer</strong></span>
+    </a>
+  </footer>
+  <dialog id="rules-dialog" aria-labelledby="rules-title">
+    <div class="dialog-body">
+      <header class="dialog-heading">
+        <h2 id="rules-title">How to play</h2>
+        <form method="dialog"><button class="close-button" aria-label="Close rules">×</button></form>
+      </header>
+      <ol class="rules-list"><li>Place each colour once in each photo. A row or column can hold at most one token. Some stay empty on larger boards. A ribbon, a coloured square or both mark the given tokens.</li><li>Between photos, each colour moves one square horizontally or vertically.</li><li>Choose a colour and tap a square to add it. Tap again to remove it. You can try several colours in the same square. Use a cross to mark an empty square.</li><li>Check is enabled when each photo has one token per colour and at most one in each row and column.</li><li>Some puzzles have extra clues, mechanics or rules. Look below the grids while you play.</li></ol>
+      <form class="dialog-footer" method="dialog"><button class="button button-primary">Close</button></form>
+    </div>
+  </dialog>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-body">
+      <header class="dialog-heading">
+        <h2 id="settings-title">Settings</h2>
+        <form method="dialog"><button class="close-button" aria-label="Close settings">×</button></form>
+      </header>
+      <fieldset class="settings-group">
+      <legend>Playing hand</legend>
+      <p>In mobile portrait mode, the grids are on the right for right-handed play and on the left for left-handed play.</p>
+      <div class="settings-options">
+        <label class="settings-choice"><input type="radio" name="hand" value="right" checked> Right-handed</label>
+        <label class="settings-choice"><input type="radio" name="hand" value="left"> Left-handed</label>
+      </div>
+    </fieldset>
+    <fieldset class="settings-group">
+      <legend>Given tokens</legend>
+      <div class="settings-options clue-options">
+        <label class="settings-choice">
+          <input type="radio" name="clue-style" value="ribbon" checked>
+          <span class="clue-sample" data-clue-style="ribbon" aria-hidden="true"><span class="token" data-color="menthe"><i></i></span></span>
+          <span>Ribbon</span>
+        </label><label class="settings-choice">
+          <input type="radio" name="clue-style" value="black">
+          <span class="clue-sample" data-clue-style="black" aria-hidden="true"><span class="token" data-color="menthe"><i></i></span></span>
+          <span>Black</span>
+        </label><label class="settings-choice">
+          <input type="radio" name="clue-style" value="gray">
+          <span class="clue-sample" data-clue-style="gray" aria-hidden="true"><span class="token" data-color="menthe"><i></i></span></span>
+          <span>Grey</span>
+        </label><label class="settings-choice">
+          <input type="radio" name="clue-style" value="gold">
+          <span class="clue-sample" data-clue-style="gold" aria-hidden="true"><span class="token" data-color="menthe"><i></i></span></span>
+          <span>Gold</span>
+        </label>
+      </div>
+      <label class="settings-choice ribbon-option">
+        <input type="checkbox" name="colored-ribbon"> Ribbon on coloured squares
+      </label>
+    </fieldset>
+    <fieldset class="settings-group">
+      <legend>Keyboard shortcuts</legend>
+      <p id="clear-color-help">Hold Delete or Backspace (⌫), then press a colour’s number to remove its placed tokens from every photo.</p>
+      <div class="settings-options">
+        <label class="settings-choice">
+          <input type="checkbox" name="clear-color-shortcut" aria-describedby="clear-color-help"> Enable clearing by colour
+        </label>
+      </div>
+    </fieldset>
+    <section class="settings-group" aria-labelledby="language-title">
+      <h3 id="language-title">Language</h3>
+      <div class="settings-options">
+        <a class="settings-choice" data-language="fr" href="../../../jouer/relais-fixe/" lang="fr" hreflang="fr">Français</a><a class="settings-choice" data-language="en" href="./" lang="en" hreflang="en" aria-current="true">English</a>
+      </div>
+    </section>
+    <section class="settings-group" aria-labelledby="progress-title">
+      <h3 id="progress-title">Progress</h3>
+      <p id="reset-progress-help">Hold the button for 3 seconds to clear solved puzzles and drafts in this browser.</p>
+      <button class="button button-outline reset-progress" type="button" data-reset-progress aria-describedby="reset-progress-help">
+        <span>Reset progress</span>
+      </button>
+      <p data-reset-progress-status role="status" hidden></p>
+    </section>
+      <form class="dialog-footer" method="dialog"><button class="button button-primary">Close</button></form>
+    </div>
+  </dialog>
+</body>
+</html>

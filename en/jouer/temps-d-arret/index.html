@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-hand="right" data-clue-style="ribbon" data-colored-ribbon="false">
+<html lang="en" data-hand="right" data-clue-style="ribbon" data-colored-ribbon="false" data-clear-color-shortcut="false">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,10 +7,10 @@
   <meta name="description" content="DotStep is a colour logic game. Compare the photos and work out where each token moved.">
   <title>A Brief Stop · DotStep</title>
   <link rel="alternate" hreflang="fr" href="../../../jouer/temps-d-arret/"><link rel="alternate" hreflang="en" href="./">
-  <link rel="icon" type="image/png" href="../../../assets/ecc98caed8/icon.png">
-  <link rel="stylesheet" href="../../../assets/ecc98caed8/styles.css">
-  <link rel="stylesheet" href="../../../assets/ecc98caed8/signature.css">
-  <script type="module" src="../../../assets/ecc98caed8/app.js"></script>
+  <link rel="icon" type="image/png" href="../../../assets/6bcde0b6d4/icon.png">
+  <link rel="stylesheet" href="../../../assets/6bcde0b6d4/styles.css">
+  <link rel="stylesheet" href="../../../assets/6bcde0b6d4/signature.css">
+  <script type="module" src="../../../assets/6bcde0b6d4/app.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -21,8 +21,12 @@
       </a>
       <nav aria-label="Main navigation">
         <a href="../../#mondes">Puzzles</a>
-        <button class="button button-outline" id="open-settings" type="button" aria-haspopup="dialog">Settings</button>
-        <button class="button button-outline" id="open-rules" type="button" aria-haspopup="dialog">Rules</button>
+        <button class="button button-outline nav-button" id="open-settings" type="button" aria-haspopup="dialog">
+          <span class="nav-icon nav-nut" aria-hidden="true"></span>Settings
+        </button>
+        <button class="button button-outline nav-button" id="open-rules" type="button" aria-haspopup="dialog">
+          <span class="nav-icon nav-book" aria-hidden="true"></span>Rules
+        </button>
       </nav>
     </div>
   </header>
@@ -38,6 +42,10 @@
   </header>
   <p data-loading class="loading">Loading puzzle…</p>
   <noscript><p class="loading">Enable JavaScript in your browser to play.</p></noscript>
+  <div class="solution-bar" data-solution-bar hidden>
+    <strong>Solution</strong>
+    <a class="button button-outline" href="?rejouer">Replay</a>
+  </div>
   <div class="game-layout" data-game-content hidden>
     <div class="play-surface">
       <section aria-label="Photos" class="board-workspace">
@@ -46,7 +54,7 @@
       <section class="panel control-panel" aria-label="Game controls">
         <h2>Your tokens</h2>
         <p class="control-copy">Choose a colour, then tap a square. Tap again to remove it.</p>
-        <div class="palette" data-palette role="group" aria-label="Colours"></div>
+        <div class="palette" data-palette role="group" aria-label="Tokens and notes"></div>
         <div class="edit-actions">
           <button class="text-button" type="button" data-undo title="Undo (Ctrl + Z or ⌘ + Z)" disabled>Undo</button>
           <button class="text-button" type="button" data-reset>Start over</button>
@@ -82,7 +90,7 @@
         <h2 id="rules-title">How to play</h2>
         <form method="dialog"><button class="close-button" aria-label="Close rules">×</button></form>
       </header>
-      <ol class="rules-list"><li>Place each colour once in each photo. A row or column can hold at most one token. Some stay empty on larger boards. A ribbon, a coloured square or both mark the given tokens.</li><li>Between photos, each colour moves one square horizontally or vertically.</li><li>Choose a colour and tap a square to add it. Tap again to remove it. You can try several colours in the same square.</li><li>Check is enabled when each photo has one token per colour and at most one in each row and column.</li><li>Some puzzles have extra clues, mechanics or rules. Look below the grids while you play.</li></ol>
+      <ol class="rules-list"><li>Place each colour once in each photo. A row or column can hold at most one token. Some stay empty on larger boards. A ribbon, a coloured square or both mark the given tokens.</li><li>Between photos, each colour moves one square horizontally or vertically.</li><li>Choose a colour and tap a square to add it. Tap again to remove it. You can try several colours in the same square. Use a cross to mark an empty square.</li><li>Check is enabled when each photo has one token per colour and at most one in each row and column.</li><li>Some puzzles have extra clues, mechanics or rules. Look below the grids while you play.</li></ol>
       <form class="dialog-footer" method="dialog"><button class="button button-primary">Close</button></form>
     </div>
   </dialog>
@@ -125,11 +133,28 @@
         <input type="checkbox" name="colored-ribbon"> Ribbon on coloured squares
       </label>
     </fieldset>
+    <fieldset class="settings-group">
+      <legend>Keyboard shortcuts</legend>
+      <p id="clear-color-help">Hold Delete or Backspace (⌫), then press a colour’s number to remove its placed tokens from every photo.</p>
+      <div class="settings-options">
+        <label class="settings-choice">
+          <input type="checkbox" name="clear-color-shortcut" aria-describedby="clear-color-help"> Enable clearing by colour
+        </label>
+      </div>
+    </fieldset>
     <section class="settings-group" aria-labelledby="language-title">
       <h3 id="language-title">Language</h3>
       <div class="settings-options">
         <a class="settings-choice" data-language="fr" href="../../../jouer/temps-d-arret/" lang="fr" hreflang="fr">Français</a><a class="settings-choice" data-language="en" href="./" lang="en" hreflang="en" aria-current="true">English</a>
       </div>
+    </section>
+    <section class="settings-group" aria-labelledby="progress-title">
+      <h3 id="progress-title">Progress</h3>
+      <p id="reset-progress-help">Hold the button for 3 seconds to clear solved puzzles and drafts in this browser.</p>
+      <button class="button button-outline reset-progress" type="button" data-reset-progress aria-describedby="reset-progress-help">
+        <span>Reset progress</span>
+      </button>
+      <p data-reset-progress-status role="status" hidden></p>
     </section>
       <form class="dialog-footer" method="dialog"><button class="button button-primary">Close</button></form>
     </div>
