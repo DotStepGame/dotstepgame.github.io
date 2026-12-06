@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-hand="right" data-clue-style="ribbon" data-colored-ribbon="false">
+<html lang="fr" data-hand="right" data-clue-style="ribbon" data-colored-ribbon="false" data-clear-color-shortcut="false">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,10 +7,10 @@
   <meta name="description" content="DotStep, un jeu de logique en couleurs. Compare les photos et retrouve chaque déplacement.">
   <title>Un badge dans la foule · DotStep</title>
   <link rel="alternate" hreflang="fr" href="./"><link rel="alternate" hreflang="en" href="../../en/jouer/badge-dans-la-foule/">
-  <link rel="icon" type="image/png" href="../../assets/ecc98caed8/icon.png">
-  <link rel="stylesheet" href="../../assets/ecc98caed8/styles.css">
-  <link rel="stylesheet" href="../../assets/ecc98caed8/signature.css">
-  <script type="module" src="../../assets/ecc98caed8/app.js"></script>
+  <link rel="icon" type="image/png" href="../../assets/6bcde0b6d4/icon.png">
+  <link rel="stylesheet" href="../../assets/6bcde0b6d4/styles.css">
+  <link rel="stylesheet" href="../../assets/6bcde0b6d4/signature.css">
+  <script type="module" src="../../assets/6bcde0b6d4/app.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -21,8 +21,12 @@
       </a>
       <nav aria-label="Navigation principale">
         <a href="../../#mondes">Tableaux</a>
-        <button class="button button-outline" id="open-settings" type="button" aria-haspopup="dialog">Réglages</button>
-        <button class="button button-outline" id="open-rules" type="button" aria-haspopup="dialog">Règles</button>
+        <button class="button button-outline nav-button" id="open-settings" type="button" aria-haspopup="dialog">
+          <span class="nav-icon nav-nut" aria-hidden="true"></span>Réglages
+        </button>
+        <button class="button button-outline nav-button" id="open-rules" type="button" aria-haspopup="dialog">
+          <span class="nav-icon nav-book" aria-hidden="true"></span>Règles
+        </button>
       </nav>
     </div>
   </header>
@@ -38,6 +42,10 @@
   </header>
   <p data-loading class="loading">Chargement du tableau…</p>
   <noscript><p class="loading">Active JavaScript dans ton navigateur pour jouer.</p></noscript>
+  <div class="solution-bar" data-solution-bar hidden>
+    <strong>Solution</strong>
+    <a class="button button-outline" href="?rejouer">Rejouer</a>
+  </div>
   <div class="game-layout" data-game-content hidden>
     <div class="play-surface">
       <section aria-label="Clichés" class="board-workspace">
@@ -46,7 +54,7 @@
       <section class="panel control-panel" aria-label="Commandes de jeu">
         <h2>Tes jetons</h2>
         <p class="control-copy">Choisis une couleur puis clique sur une case. Reclique pour la retirer.</p>
-        <div class="palette" data-palette role="group" aria-label="Couleurs"></div>
+        <div class="palette" data-palette role="group" aria-label="Jetons et annotations"></div>
         <div class="edit-actions">
           <button class="text-button" type="button" data-undo title="Annuler (Ctrl + Z ou ⌘ + Z)" disabled>Annuler</button>
           <button class="text-button" type="button" data-reset>Recommencer</button>
@@ -82,7 +90,7 @@
         <h2 id="rules-title">Comment jouer</h2>
         <form method="dialog"><button class="close-button" aria-label="Fermer les règles">×</button></form>
       </header>
-      <ol class="rules-list"><li>Sur chaque photo, place chaque couleur une fois. Une rangée ou une colonne peut contenir au plus un jeton. Certaines restent vides sur les grilles plus grandes. Un ruban, un fond coloré ou les deux signalent les jetons déjà placés.</li><li>Entre deux photos, chaque couleur bouge d’une case, horizontalement ou verticalement.</li><li>Choisis une couleur et clique sur une case pour l’ajouter. Clique de nouveau pour la retirer. Une même case peut accueillir plusieurs hypothèses.</li><li>Le bouton Vérifier s’active lorsque chaque couleur apparaît une fois par photo, avec au plus un jeton par rangée et par colonne.</li><li>Certains tableaux ajoutent des indices, des mécaniques ou des règles particulières. Ces éléments sont signalés sous les grilles pendant la partie.</li></ol>
+      <ol class="rules-list"><li>Sur chaque photo, place chaque couleur une fois. Une rangée ou une colonne peut contenir au plus un jeton. Certaines restent vides sur les grilles plus grandes. Un ruban, un fond coloré ou les deux signalent les jetons déjà placés.</li><li>Entre deux photos, chaque couleur bouge d’une case, horizontalement ou verticalement.</li><li>Choisis une couleur et clique sur une case pour l’ajouter. Clique de nouveau pour la retirer. Une même case peut accueillir plusieurs hypothèses. Place une croix pour marquer une case vide.</li><li>Le bouton Vérifier s’active lorsque chaque couleur apparaît une fois par photo, avec au plus un jeton par rangée et par colonne.</li><li>Certains tableaux ajoutent des indices, des mécaniques ou des règles particulières. Ces éléments sont signalés sous les grilles pendant la partie.</li></ol>
       <form class="dialog-footer" method="dialog"><button class="button button-primary">Fermer</button></form>
     </div>
   </dialog>
@@ -125,11 +133,28 @@
         <input type="checkbox" name="colored-ribbon"> Ruban sur les fonds colorés
       </label>
     </fieldset>
+    <fieldset class="settings-group">
+      <legend>Raccourcis clavier</legend>
+      <p id="clear-color-help">Maintiens Suppr ou Retour arrière (⌫), puis appuie sur le numéro d’une couleur pour retirer ses jetons placés de tous les clichés.</p>
+      <div class="settings-options">
+        <label class="settings-choice">
+          <input type="checkbox" name="clear-color-shortcut" aria-describedby="clear-color-help"> Activer la suppression par couleur
+        </label>
+      </div>
+    </fieldset>
     <section class="settings-group" aria-labelledby="language-title">
       <h3 id="language-title">Langue</h3>
       <div class="settings-options">
         <a class="settings-choice" data-language="fr" href="./" lang="fr" hreflang="fr" aria-current="true">Français</a><a class="settings-choice" data-language="en" href="../../en/jouer/badge-dans-la-foule/" lang="en" hreflang="en">English</a>
       </div>
+    </section>
+    <section class="settings-group" aria-labelledby="progress-title">
+      <h3 id="progress-title">Progression</h3>
+      <p id="reset-progress-help">Maintiens le bouton 3 secondes pour effacer tes tableaux résolus et tes parties en cours sur ce navigateur.</p>
+      <button class="button button-outline reset-progress" type="button" data-reset-progress aria-describedby="reset-progress-help">
+        <span>Réinitialiser la progression</span>
+      </button>
+      <p data-reset-progress-status role="status" hidden></p>
     </section>
       <form class="dialog-footer" method="dialog"><button class="button button-primary">Fermer</button></form>
     </div>

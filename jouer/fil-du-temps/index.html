@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr" data-hand="right" data-clue-style="ribbon" data-colored-ribbon="false" data-clear-color-shortcut="false">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1220">
+  <meta name="description" content="DotStep, un jeu de logique en couleurs. Compare les photos et retrouve chaque déplacement.">
+  <title>Le fil du temps · DotStep</title>
+  <link rel="alternate" hreflang="fr" href="./"><link rel="alternate" hreflang="en" href="../../en/jouer/fil-du-temps/">
+  <link rel="icon" type="image/png" href="../../assets/6bcde0b6d4/icon.png">
+  <link rel="stylesheet" href="../../assets/6bcde0b6d4/styles.css">
+  <link rel="stylesheet" href="../../assets/6bcde0b6d4/signature.css">
+  <script type="module" src="../../assets/6bcde0b6d4/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../" aria-label="DotStep, accueil">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>Dot<span class="brand-accent">Step</span></span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="../../#mondes">Tableaux</a>
+        <button class="button button-outline nav-button" id="open-settings" type="button" aria-haspopup="dialog">
+          <span class="nav-icon nav-nut" aria-hidden="true"></span>Réglages
+        </button>
+        <button class="button button-outline nav-button" id="open-rules" type="button" aria-haspopup="dialog">
+          <span class="nav-icon nav-book" aria-hidden="true"></span>Règles
+        </button>
+      </nav>
+    </div>
+  </header>
+  
+<main class="page game-page" data-chronology data-game="fil-du-temps" data-photo-count="3">
+  <a class="back-link" href="../../#le-sablier">Tous les tableaux</a>
+  <header class="game-heading">
+    <div>
+      <p class="game-group">Le sablier · Difficile</p>
+      <h1>Le fil du temps</h1>
+    </div>
+    <span class="game-format">8 × 8 · 3 photos</span>
+  </header>
+  <p data-loading class="loading">Chargement du tableau…</p>
+  <noscript><p class="loading">Active JavaScript dans ton navigateur pour jouer.</p></noscript>
+  <div class="solution-bar" data-solution-bar hidden>
+    <strong>Solution</strong>
+    <a class="button button-outline" href="?rejouer">Rejouer</a>
+  </div>
+  <div class="game-layout" data-game-content hidden>
+    <div class="play-surface">
+      <section aria-label="Clichés" class="board-workspace">
+        <div class="shots" data-shots data-count="3" style="--shots: 3; --board-columns: 8; --board-rows: 8"></div>
+      </section>
+      <section class="panel control-panel" aria-label="Commandes de jeu">
+        <h2>Ordre des clichés</h2>
+        <p class="control-copy">Compare les jetons et replace les clichés du plus ancien au plus récent.</p>
+        
+        <div class="edit-actions">
+          <button class="text-button" type="button" data-undo title="Annuler (Ctrl + Z ou ⌘ + Z)" disabled>Annuler</button>
+          <button class="text-button" type="button" data-reset>Recommencer</button>
+        </div>
+        <div class="validation">
+          <p data-readiness class="readiness"></p>
+          <p data-feedback class="feedback" role="status"></p>
+          <button class="button button-verify" type="button" data-verify disabled>Vérifier</button>
+          <a class="button button-primary" href="../../jouer/sous-pression/" data-next hidden>Niveau suivant</a>
+          <p class="save-note" data-storage-note hidden>La sauvegarde locale est indisponible dans ce navigateur.</p>
+        </div>
+      </section>
+    </div>
+    <div class="game-guidance">
+      
+      <aside class="clue-guide" aria-labelledby="clue-title">
+    <header class="clue-heading"><h2 id="clue-title">Indices de ce tableau</h2><p>Les trajectoires, les ancres et les portails se combinent.</p></header>
+    <ul><li><strong>Ancre.</strong> Un jeton sur une ancre bleue garde sa case au cliché suivant.</li><li><strong>Ancre simple.</strong> Une ancre sans pointillés peut rester vide.</li><li><strong>Portail.</strong> Le trait coloré indique sur quel bord s’ouvre le portail. Depuis cette case, un jeton peut rejoindre la case de même lettre en un pas.</li></ul>
+    <ul class="portal-pairs" aria-label="Paires de portails">
+    <li><span class="portal-key" data-gate="A">A</span> B8 et G1</li>
+    <li><span class="portal-key" data-gate="B">B</span> A3 et E1</li></ul>
+  </aside>
+    </div>
+  </div>
+</main>
+  <footer class="page site-footer">
+    <a class="vibe-credit" href="mailto:lemer.guillaume@outlook.fr" lang="fr">
+      <span class="vibe-credit__sparkles" aria-hidden="true"><span></span></span>
+      <span class="vibe-credit__label">Vibe codé par <strong>Guillaume Le Mer</strong></span>
+    </a>
+  </footer>
+  <dialog id="rules-dialog" aria-labelledby="rules-title">
+    <div class="dialog-body">
+      <header class="dialog-heading">
+        <h2 id="rules-title">Comment jouer</h2>
+        <form method="dialog"><button class="close-button" aria-label="Fermer les règles">×</button></form>
+      </header>
+      <ol class="rules-list"><li>Sur chaque photo, place chaque couleur une fois. Une rangée ou une colonne peut contenir au plus un jeton. Certaines restent vides sur les grilles plus grandes. Un ruban, un fond coloré ou les deux signalent les jetons déjà placés.</li><li>Entre deux photos, chaque couleur bouge d’une case, horizontalement ou verticalement.</li><li>Choisis une couleur et clique sur une case pour l’ajouter. Clique de nouveau pour la retirer. Une même case peut accueillir plusieurs hypothèses. Place une croix pour marquer une case vide.</li><li>Le bouton Vérifier s’active lorsque chaque couleur apparaît une fois par photo, avec au plus un jeton par rangée et par colonne.</li><li>Certains tableaux ajoutent des indices, des mécaniques ou des règles particulières. Ces éléments sont signalés sous les grilles pendant la partie.</li></ol>
+      <form class="dialog-footer" method="dialog"><button class="button button-primary">Fermer</button></form>
+    </div>
+  </dialog>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-body">
+      <header class="dialog-heading">
+        <h2 id="settings-title">Réglages</h2>
+        <form method="dialog"><button class="close-button" aria-label="Fermer les réglages">×</button></form>
+      </header>
+      <fieldset class="settings-group">
+      <legend>Main de jeu</legend>
+      <p>En portrait sur mobile, les grilles sont à droite en mode droitier et à gauche en mode gaucher.</p>
+      <div class="settings-options">
+        <label class="settings-choice"><input type="radio" name="hand" value="right" checked> Droitier</label>
+        <label class="settings-choice"><input type="radio" name="hand" value="left"> Gaucher</label>
+      </div>
+    </fieldset>
+    <fieldset class="settings-group">
+      <legend>Jetons déjà placés</legend>
+      <div class="settings-options clue-options">
+        <label class="settings-choice">
+          <input type="radio" name="clue-style" value="ribbon" checked>
+          <span class="clue-sample" data-clue-style="ribbon" aria-hidden="true"><span class="token" data-color="menthe"><i></i></span></span>
+          <span>Ruban</span>
+        </label><label class="settings-choice">
+          <input type="radio" name="clue-style" value="black">
+          <span class="clue-sample" data-clue-style="black" aria-hidden="true"><span class="token" data-color="menthe"><i></i></span></span>
+          <span>Noir</span>
+        </label><label class="settings-choice">
+          <input type="radio" name="clue-style" value="gray">
+          <span class="clue-sample" data-clue-style="gray" aria-hidden="true"><span class="token" data-color="menthe"><i></i></span></span>
+          <span>Gris</span>
+        </label><label class="settings-choice">
+          <input type="radio" name="clue-style" value="gold">
+          <span class="clue-sample" data-clue-style="gold" aria-hidden="true"><span class="token" data-color="menthe"><i></i></span></span>
+          <span>Or</span>
+        </label>
+      </div>
+      <label class="settings-choice ribbon-option">
+        <input type="checkbox" name="colored-ribbon"> Ruban sur les fonds colorés
+      </label>
+    </fieldset>
+    <fieldset class="settings-group">
+      <legend>Raccourcis clavier</legend>
+      <p id="clear-color-help">Maintiens Suppr ou Retour arrière (⌫), puis appuie sur le numéro d’une couleur pour retirer ses jetons placés de tous les clichés.</p>
+      <div class="settings-options">
+        <label class="settings-choice">
+          <input type="checkbox" name="clear-color-shortcut" aria-describedby="clear-color-help"> Activer la suppression par couleur
+        </label>
+      </div>
+    </fieldset>
+    <section class="settings-group" aria-labelledby="language-title">
+      <h3 id="language-title">Langue</h3>
+      <div class="settings-options">
+        <a class="settings-choice" data-language="fr" href="./" lang="fr" hreflang="fr" aria-current="true">Français</a><a class="settings-choice" data-language="en" href="../../en/jouer/fil-du-temps/" lang="en" hreflang="en">English</a>
+      </div>
+    </section>
+    <section class="settings-group" aria-labelledby="progress-title">
+      <h3 id="progress-title">Progression</h3>
+      <p id="reset-progress-help">Maintiens le bouton 3 secondes pour effacer tes tableaux résolus et tes parties en cours sur ce navigateur.</p>
+      <button class="button button-outline reset-progress" type="button" data-reset-progress aria-describedby="reset-progress-help">
+        <span>Réinitialiser la progression</span>
+      </button>
+      <p data-reset-progress-status role="status" hidden></p>
+    </section>
+      <form class="dialog-footer" method="dialog"><button class="button button-primary">Fermer</button></form>
+    </div>
+  </dialog>
+</body>
+</html>

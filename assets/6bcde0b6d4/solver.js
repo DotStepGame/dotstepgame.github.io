@@ -1,0 +1,107 @@
+import { emptyDraft, verify } from "./engine.js";
+
+const directions = { north: [0,-1], south: [0,1], east: [1,0], west: [-1,0] };
+const range = length => Array.from({ length }, (_, i) => i);
+
+function solve(puzzle) {
+  const { size, clues, colors, occupied, tracers = [], tracks = {} } = puzzle;
+  const width = puzzle.columns ?? size;
+  const height = puzzle.rows ?? size;
+  const fragile = new Set(puzzle.fragile ?? []);
+  const cells = range(width * height);
+  const x = cell => cell % width;
+  const y = cell => Math.floor(cell / width);
+  const separate = (a, b) => x(a) !== x(b) && y(a) !== y(b);
+  const adjacent = (a, b) => Math.abs(x(a)-x(b)) + Math.abs(y(a)-y(b)) === 1;
+  const exits = new Map((puzzle.portals ?? []).flatMap(({ ends: [a,b] }) => [[a.cell,b.cell], [b.cell,a.cell]]));
+  const neighbors = cells.map(a => cells.filter(b => adjacent(a,b) || exits.get(a) === b));
+  const required = clues.map((clue, photo) => [...new Set([
+    ...Object.keys(clue).map(Number),
+    ...(occupied?.[photo] ?? []),
+    ...tracers.flatMap(({ cells }) => cells.filter(([f]) => f === photo).map(([,cell]) => cell)),
+  ])]);
+  const domains = colors.map(color => {
+    const allowed = clues.map((clue, photo) => {
+      const fixed = Object.keys(clue).find(index => clue[index] === color);
+      return new Set(cells.filter(cell =>
+        (fixed === undefined || cell === Number(fixed)) && (!clue[cell] || clue[cell] === color)
+        && !puzzle.burns?.[photo - 1]?.includes(cell)
+        && required[photo].every(known => cell === known || separate(cell,known)),
+      ));
+    });
+    const track = tracks[color] ?? {};
+    function paths(prefix, portals, anchors) {
+      if (portals > (track.passages ?? Infinity) || anchors > (track.anchorCount ?? Infinity)) return [];
+      const photo = prefix.length;
+      if (photo === clues.length) {
+        if (track.passages !== undefined && portals !== track.passages) return [];
+        if (track.anchorCount !== undefined && anchors !== track.anchorCount) return [];
+        if (track.shape || track.first) {
+          const [a,b,c] = prefix.slice(track.from ?? 0);
+          const shape = a === c ? "return" : x(a) === x(c) || y(a) === y(c) ? "straight" : "turn";
+          if (track.shape && (track.shape !== shape || !adjacent(a,b) || !adjacent(b,c))) return [];
+          if (track.first) {
+            const [dx,dy] = directions[track.first];
+            if (x(b)-x(a) !== dx || y(b)-y(a) !== dy) return [];
+          }
+        }
+        if (tracers.some(({ cells }) => cells.some(([f,i]) => (prefix[f] === i) !== (prefix[cells[0][0]] === cells[0][1])))) return [];
+        return [prefix];
+      }
+      const last = prefix.at(-1);
+      const held = puzzle.anchors?.[photo - 1]?.includes(last);
+      const options = photo === 0 ? cells : held ? [last] : neighbors[last];
+      return options.filter(cell =>
+        allowed[photo].has(cell) && (!fragile.has(cell) || !prefix.includes(cell)),
+      ).flatMap(cell => paths(
+        [...prefix,cell], portals + Number(exits.get(last) === cell), anchors + Number(Boolean(held)),
+      ));
+    }
+    return { color, paths: paths([], 0, 0) };
+  });
+  const solutions = [];
+  function search(remaining, chosen, pending) {
+    if (remaining.length === 0) {
+      if (!pending.length) solutions.push(Object.fromEntries(chosen));
+      return;
+    }
+    const best = remaining.reduce((a,b) => a.paths.length <= b.paths.length ? a : b);
+    let moves = best.paths.map(path => [best.color, path]);
+    for (const [photo, requiredCell] of pending) {
+      const covered = [];
+      for (const domain of remaining) {
+        for (const path of domain.paths) {
+          if (path[photo] === requiredCell) covered.push([domain.color, path]);
+          if (covered.length >= moves.length) break;
+        }
+        if (covered.length >= moves.length) break;
+      }
+      if (covered.length === 0) return;
+      if (covered.length < moves.length) moves = covered;
+    }
+    for (const [selected, path] of moves) {
+      if (solutions.length) return;
+      const candidates = remaining.filter(domain => domain.color !== selected).map(({ color, paths }) => ({
+        color,
+        paths: paths.filter(candidate => candidate.every((cell, photo) =>
+          separate(cell, path[photo]) && (!fragile.has(cell)
+            || !path.includes(cell)),
+        )),
+      }));
+      if (candidates.some(({ paths }) => paths.length === 0)) continue;
+      search(candidates, [...chosen, [selected, path]], pending.filter(([photo, cell]) => path[photo] !== cell));
+    }
+  }
+  search(domains, [], required.flatMap((cells, photo) => cells.map(cell => [photo, cell])));
+  return solutions[0];
+}
+
+export function findSolution(puzzle, language) {
+  const routes = solve(puzzle);
+  if (!routes) return null;
+  const draft = emptyDraft(puzzle);
+  for (const [color, path] of Object.entries(routes)) {
+    path.forEach((cell, photo) => { draft[photo][cell] = [color]; });
+  }
+  return verify(puzzle, draft, language).kind === "success" ? draft : null;
+}
