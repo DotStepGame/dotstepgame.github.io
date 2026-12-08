@@ -19,10 +19,10 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="DotStep avec trois petites grilles qui montrent le déplacement des jetons.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" href="../../assets/cf7bae6cac/icon.png">
-  <link rel="stylesheet" href="../../assets/cf7bae6cac/styles.css">
-  <link rel="stylesheet" href="../../assets/cf7bae6cac/signature.css">
-  <script type="module" src="../../assets/cf7bae6cac/app.js"></script>
+  <link rel="icon" type="image/png" href="../../assets/f83aece3cc/icon.png">
+  <link rel="stylesheet" href="../../assets/f83aece3cc/styles.css">
+  <link rel="stylesheet" href="../../assets/f83aece3cc/signature.css">
+  <script type="module" src="../../assets/f83aece3cc/app.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -34,7 +34,7 @@
       <nav aria-label="Navigation principale">
         <a href="../../#mondes">Tableaux</a>
         <button class="button button-outline nav-button achievement-nav" id="open-achievements" type="button" aria-haspopup="dialog" aria-label="Succès">
-          <span class="nav-icon achievement-icon" style="--badge-icon:16" aria-hidden="true"></span>
+          <span class="nav-icon achievement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 3 3.2 7m6.8-7-3.2 7M7 3h10l2 2-4 6m-6 0L5 5l2-2"/><circle cx="12" cy="15.5" r="5.2"/><path d="m12 13 .7 1.4 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2.7-1.4Z"/></svg></span>
           <span class="achievement-nav-label">Succès</span>
         </button>
         <button class="button button-outline nav-button" id="open-settings" type="button" aria-haspopup="dialog" aria-label="Réglages">
@@ -48,22 +48,42 @@
   </header>
   
 <main class="page game-page" data-game="effondrement" data-photo-count="3">
-  <a class="back-link" href="../../#failles-ouvertes">Tous les tableaux</a>
-  <header class="game-heading">
-    <div>
-      <p class="game-group">Failles ouvertes · Expert</p>
-      <h1>Effondrement</h1>
+  <div class="game-layout">
+    <div class="game-intro">
+      <a class="back-link" href="../../#failles-ouvertes">Tous les tableaux</a>
+      <header class="game-heading">
+        <div class="game-meta panel-classic">
+          <span class="panel-label">Classique</span>
+          <p class="game-group">Failles ouvertes · Niveau 6/6 · Expert</p>
+          <p class="game-format">8 × 8 · 3 photos · 7 jetons</p>
+        </div>
+        <h1>Effondrement</h1>
+      </header>
     </div>
-    <span class="game-format">8 × 8 · 3 photos · 7 jetons</span>
-  </header>
-  <p data-loading class="loading">Chargement du niveau…</p>
-  <noscript><p class="loading">Active JavaScript dans ton navigateur pour jouer.</p></noscript>
-  <div class="solution-bar" data-solution-bar hidden>
-    <strong>Solution</strong>
-    <a class="button button-outline" href="?rejouer">Rejouer</a>
-  </div>
-  <div class="game-layout" data-game-content hidden>
+    <div class="game-load" data-loading>
+      <p class="loading">Chargement du niveau…</p>
+      <noscript><p class="loading">Active JavaScript dans ton navigateur pour jouer.</p></noscript>
+    </div>
+    <div class="solution-bar" data-solution-bar hidden>
+      <strong>Solution</strong>
+      <a class="button button-outline" href="?rejouer">Rejouer</a>
+    </div>
+    <div class="game-content" data-game-content hidden>
     <div class="play-surface">
+      <div class="game-tools">
+        <div class="game-toolbar">
+          <div class="game-mechanics" role="group" aria-label="Mécaniques du niveau"><button class="mechanic-icon" data-mechanic="one-per-color" style="--mechanic-ink:#b9c3d5" title="Unicité des couleurs" aria-label="Unicité des couleurs" type="button" aria-expanded="false" aria-controls="mechanic-explainer" data-mechanic-description="Chaque couleur apparaît une seule fois par cliché."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 11.6a8.6 8.6 0 1 0-8.6 9c1.5 0 2.2-1.1 1.5-2.4-.7-1 .2-2.4 1.4-2.4h2.3c2.1 0 3.4-1.9 3.4-4.2Z"/><circle cx="7.2" cy="12.4" r="1" fill="currentColor" stroke="none"/><circle cx="9.5" cy="7.6" r="1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="7.7" r="1" fill="currentColor" stroke="none"/><circle cx="17.3" cy="11.3" r="1" fill="currentColor" stroke="none"/></svg></button><button class="mechanic-icon" data-mechanic="route" style="--mechanic-ink:#f7bd83" title="Trajectoires imposées" aria-label="Trajectoires imposées" type="button" aria-expanded="false" aria-controls="mechanic-explainer" data-mechanic-description="Certains jetons suivent une forme de trajet ou une direction précise. Le détail figure sous le jeton dans la palette."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 18h7V6h7m-3-3 3 3-3 3"/><circle cx="4" cy="18" r="1.5"/></svg></button><button class="mechanic-icon" data-mechanic="occupied" style="--mechanic-ink:#92d9d3" title="Case occupée" aria-label="Case occupée" type="button" aria-expanded="false" aria-controls="mechanic-explainer" data-mechanic-description="Les pointillés indiquent la présence d’un jeton sur ce cliché."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="2" stroke-dasharray="2 2.5"/><circle cx="12" cy="12" r="2.8"/></svg></button><button class="mechanic-icon" data-mechanic="tracer" style="--mechanic-ink:#c5afff" title="Badges numérotés" aria-label="Badges numérotés" type="button" aria-expanded="false" aria-controls="mechanic-explainer" data-mechanic-description="La case pointillée est occupée. Un même numéro suit la même couleur d’un cliché à l’autre."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="m10 9 2-1.8v9.6m-2 0h4"/></svg></button><button class="mechanic-icon" data-mechanic="portal" style="--mechanic-ink:#80e69d" title="Portail" aria-label="Portail" type="button" aria-expanded="false" aria-controls="mechanic-explainer" data-mechanic-description="Le trait coloré indique sur quel bord s’ouvre le portail. Depuis cette case, un jeton peut rejoindre la case de même lettre en un pas."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V11a8 8 0 0 1 16 0v9m-12 0v-9a4 4 0 0 1 8 0v9M2 20h4m12 0h4"/></svg></button><button class="mechanic-icon" data-mechanic="anchor" style="--mechanic-ink:#8fcfff" title="Ancre" aria-label="Ancre" type="button" aria-expanded="false" aria-controls="mechanic-explainer" data-mechanic-description="Un jeton sur une ancre bleue garde sa case au cliché suivant. Une ancre sans pointillés peut rester vide."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="5.5" r="2.5"/><path d="M12 8v13M8 11h8M3 15v2a9 6 0 0 0 18 0v-2m-18 0 3 2m15-2-3 2"/></svg></button><button class="mechanic-icon" data-mechanic="fire" style="--mechanic-ink:#ff8992" title="Case en feu" aria-label="Case en feu" type="button" aria-expanded="false" aria-controls="mechanic-explainer" data-mechanic-description="La même case doit rester vide au cliché suivant, même si elle est vide sur le cliché où elle brûle."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.8c1 4.1-1.6 5.3-2.1 8.1-1.3-.9-1.8-2.1-1.7-3.2-3.1 2.6-4.9 5-4.9 8a7.7 7.7 0 0 0 15.4 0c0-4-2.8-7.6-6.7-12.9Z"/><path d="M10 21c-1.4-1.3-1.8-3.4-.2-5.3l2.2-2.8c.5 1.8 1.1 2.3 2.2 3.5 1.2 1.4.6 3.6-.4 4.5"/></svg></button><button class="mechanic-icon" data-mechanic="fragile" style="--mechanic-ink:#dcad88" title="Case fragile" aria-label="Case fragile" type="button" aria-expanded="false" aria-controls="mechanic-explainer" data-mechanic-description="Une case fissurée peut rester vide ou accueillir un jeton sur un seul cliché. Une fois occupée, elle doit rester vide sur tous les suivants, quelle que soit la couleur du jeton."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="m13 4-3 6 4 2-3 5 1 3.5M10 10l-6-1m10 3 6.5 1"/></svg></button><button class="mechanic-icon" data-mechanic="space" style="--mechanic-ink:#d0e0f6" title="Rangées ou colonnes libres" aria-label="Rangées ou colonnes libres" type="button" aria-expanded="false" aria-controls="mechanic-explainer" data-mechanic-description="La grille a plus de rangées ou de colonnes que de jetons. Certaines restent vides sur chaque cliché."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h16v16H4zm0 5.3h16M9.3 4v16m5.4-16v16M4 14.7h16"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></button></div>
+          <div class="trajectory-options">
+            <div class="checkpoint-actions">
+              <button class="checkpoint-button" type="button" data-save-checkpoint title="Mémoriser les annotations" aria-label="Mémoriser les annotations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 20V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v15l-6-4-6 4Zm6-13v5m-2.5-2.5h5"/></svg></button>
+              <button class="checkpoint-button" type="button" data-restore-checkpoint title="Restaurer les annotations mémorisées" aria-label="Restaurer les annotations mémorisées" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 10a8 8 0 1 1 1.2 7m-1.2-7V4m0 6h6m2-3v5l3 2"/></svg></button>
+            </div>
+            <label class="trajectory-toggle" title="Surbrillance des jetons"><input type="checkbox" data-highlight-tokens aria-label="Surbrillance des jetons"> Surbrillance</label>
+            <label class="trajectory-toggle" title="Afficher la trajectoire"><input type="checkbox" data-trajectory aria-label="Afficher la trajectoire"> Trajectoire</label>
+          </div>
+        </div>
+        <div class="mechanic-explainer" id="mechanic-explainer" role="status" hidden><strong></strong><p></p></div>
+      </div>
       <section aria-label="Clichés" class="board-workspace">
         <div class="shots" data-shots data-count="3" style="--shots: 3; --board-columns: 8; --board-rows: 8"></div>
       </section>
@@ -71,30 +91,26 @@
         <div class="control-tools">
           <h2>Tes jetons</h2>
           <p class="control-copy">Choisis une couleur puis clique sur une case. Reclique pour la retirer.</p>
-          <div class="trajectory-options">
-            <label class="trajectory-toggle"><input type="checkbox" data-highlight-tokens> <span>Surbrillance des jetons</span></label>
-            <label class="trajectory-toggle"><input type="checkbox" data-trajectory> <span>Afficher la trajectoire</span></label>
-          </div>
           
           <div class="palette" data-palette role="group" aria-label="Jetons et annotations"></div>
           
           <div class="edit-actions">
-            <button class="text-button" type="button" data-undo title="Annuler (Ctrl + Z ou ⌘ + Z)" disabled>Annuler</button>
-            <button class="text-button" type="button" data-reset>Recommencer</button>
-          </div>
+    <button class="text-button" type="button" data-undo title="Annuler (Ctrl + Z ou ⌘ + Z)" disabled>Annuler</button>
+    <button class="text-button" type="button" data-reset>Recommencer</button>
+  </div>
         </div>
         <div class="validation">
-          <div class="victory" data-victory hidden>
-            <p class="victory-title"><span aria-hidden="true">✓</span> <strong>Niveau résolu !</strong></p>
-            <p class="victory-next-title">À suivre · Premier instant</p>
-            <p class="victory-achievement" data-unlock-note role="status" hidden></p>
-          </div>
-          <p data-readiness class="readiness"></p>
-          <p data-feedback class="feedback" role="status"></p>
-          <button class="button button-verify" type="button" data-verify disabled>Vérifier</button>
-          <a class="button victory-next" href="../../jouer/premier-instant/" data-next hidden>Niveau suivant <span aria-hidden="true">→</span></a>
-          <p class="save-note" data-storage-note hidden>La sauvegarde locale est indisponible dans ce navigateur.</p>
-        </div>
+    <div class="victory" data-victory hidden>
+      <p class="victory-title"><span aria-hidden="true">✓</span> <strong>Niveau résolu !</strong></p>
+      <p class="victory-next-title">À suivre · Premier instant</p>
+    </div>
+    <p data-readiness class="readiness"></p>
+    <p data-feedback class="feedback" role="status"></p>
+    <p class="victory-achievement" data-unlock-note role="status" hidden></p>
+    <button class="button button-verify" type="button" data-verify disabled>Vérifier</button>
+    <a class="button victory-next" href="../../jouer/premier-instant/" data-next hidden>Niveau suivant <span aria-hidden="true">→</span></a>
+    <p class="save-note" data-storage-note hidden>La sauvegarde locale est indisponible dans ce navigateur.</p>
+  </div>
       </section>
     </div>
     <div class="game-guidance">
@@ -102,11 +118,12 @@
       
       <aside class="clue-guide" aria-labelledby="clue-title">
     <header class="clue-heading"><h2 id="clue-title">Indices de ce niveau</h2><p>Suis les cases fissurées sur toute la série.</p></header>
-    <ul><li><strong>Rangées et colonnes libres.</strong> Laisse 1 rangée vide et 1 colonne vide sur chaque cliché.</li><li><strong>Case fragile.</strong> Une case fissurée peut rester vide ou accueillir un jeton sur un seul cliché. Une fois occupée, elle doit rester vide sur tous les suivants, quelle que soit la couleur du jeton.</li><li><strong>Case en feu.</strong> La même case doit rester vide au cliché suivant, même si elle est vide sur le cliché où elle brûle.</li><li><strong>Ancre.</strong> Un jeton sur une ancre bleue garde sa case au cliché suivant.</li><li><strong>Virage.</strong> Un pas horizontal et un pas vertical.</li><li><strong>Ancre simple.</strong> Une ancre sans pointillés peut rester vide.</li><li><strong>Portail.</strong> Le trait coloré indique sur quel bord s’ouvre le portail. Depuis cette case, un jeton peut rejoindre la case de même lettre en un pas.</li><li><strong>Nombre de portails.</strong> La palette compte chaque utilisation d’un portail, même si le jeton emprunte le même plusieurs fois.</li><li><strong>Nombre d’ancrages.</strong> Chaque fois qu’un jeton reste sur une ancre d’un cliché au suivant, on compte un ancrage.</li><li><strong>Case occupée.</strong> Les pointillés indiquent la présence d’un jeton sur ce cliché.</li><li><strong>Badges numérotés.</strong> Un même numéro suit la même couleur d’un cliché à l’autre.</li></ul>
+    <ul><li><strong>Rangées et colonnes libres.</strong> Laisse 1 rangée vide et 1 colonne vide sur chaque cliché.</li><li><strong>Case fragile.</strong> Une case fissurée peut rester vide ou accueillir un jeton sur un seul cliché. Une fois occupée, elle doit rester vide sur tous les suivants, quelle que soit la couleur du jeton.</li><li><strong>Case en feu.</strong> La même case doit rester vide au cliché suivant, même si elle est vide sur le cliché où elle brûle.</li><li><strong>Ancre.</strong> Un jeton sur une ancre bleue garde sa case au cliché suivant.</li><li><strong>Virage.</strong> Un pas horizontal et un pas vertical.</li><li><strong>Ancre simple.</strong> Une ancre sans pointillés peut rester vide.</li><li><strong>Portail.</strong> Le trait coloré indique sur quel bord s’ouvre le portail. Depuis cette case, un jeton peut rejoindre la case de même lettre en un pas.</li><li><strong>Nombre de portails.</strong> La palette compte chaque utilisation d’un portail, même si le jeton emprunte le même plusieurs fois.</li><li><strong>Nombre d’ancrages.</strong> Chaque fois qu’un jeton reste sur une ancre d’un cliché au suivant, on compte un ancrage.</li><li><strong>Case occupée.</strong> Les pointillés indiquent la présence d’un jeton sur ce cliché.</li><li><strong>Badges numérotés.</strong> La case pointillée est occupée. Un même numéro suit la même couleur d’un cliché à l’autre.</li></ul>
     <ul class="portal-pairs" aria-label="Paires de portails">
     <li><span class="portal-key" data-gate="A">A</span> A3 et H2</li>
     <li><span class="portal-key" data-gate="B">B</span> C8 et A2</li></ul>
   </aside>
+    </div>
     </div>
   </div>
 </main>
@@ -122,30 +139,114 @@
         <h2 id="rules-title">Comment jouer</h2>
         <form method="dialog"><button class="close-button" aria-label="Fermer les règles">×</button></form>
       </header>
-      <ol class="rules-list"><li>Sur chaque photo, place chaque couleur une fois. Une rangée ou une colonne peut contenir au plus un jeton. Certaines restent vides sur les grilles plus grandes. Un ruban, un fond coloré ou les deux signalent les jetons déjà placés.</li><li>Sauf règle indiquée sous les grilles, chaque couleur bouge d’une case horizontalement ou verticalement entre deux photos.</li><li>Choisis une couleur et clique sur une case pour l’ajouter. Clique de nouveau pour la retirer. Une même case peut accueillir plusieurs hypothèses. Place une croix pour marquer une case vide.</li><li>Le bouton Vérifier s’active lorsque chaque couleur apparaît une fois par photo, avec au plus un jeton par rangée et par colonne.</li><li>Certains niveaux ajoutent des indices, des mécaniques ou des règles particulières. Ces éléments sont signalés sous les grilles pendant la partie.</li></ol>
+      <ol class="rules-list"><li>Sur chaque photo, place chaque couleur une fois. Une rangée ou une colonne peut contenir au plus un jeton. Certaines restent vides sur les grilles plus grandes. Un ruban, un fond coloré ou les deux signalent les jetons déjà placés.</li><li>Sauf règle indiquée sous les grilles, chaque couleur bouge d’une case horizontalement ou verticalement entre deux photos.</li><li>Choisis une couleur et clique sur une case pour l’ajouter. Clique de nouveau pour la retirer. Une même case peut accueillir plusieurs hypothèses. Place une croix pour marquer une case vide.</li><li>Le bouton Vérifier s’active lorsque chaque couleur apparaît une fois par photo, avec au plus un jeton par rangée et par colonne.</li><li>Les pictogrammes sous le titre indiquent les mécaniques du niveau. Le détail des indices figure sous les grilles pendant la partie.</li></ol>
     <button class="button button-outline catalog-toggle" type="button" aria-controls="cell-catalog" aria-expanded="false">
-      Catalogue des cases spéciales <span class="catalog-chevron" aria-hidden="true"></span>
+      Catalogue des mécaniques <span class="catalog-chevron" aria-hidden="true"></span>
     </button>
-    <ol id="cell-catalog" class="cell-catalog" aria-label="Catalogue des cases spéciales" hidden>
+    <ol id="cell-catalog" class="cell-catalog" aria-label="Catalogue des mécaniques" hidden>
       <li>
-        <span class="cell catalog-cell" data-marker="occupied" aria-hidden="true"></span>
-        <div><h3>Case occupée</h3><p>Les pointillés indiquent la présence d’un jeton sur ce cliché.</p></div>
-      </li><li>
-        <span class="cell catalog-cell" data-marker="tracer" aria-hidden="true"><span class="tracer-marker">1</span></span>
-        <div><h3>Badges numérotés</h3><p>Un même numéro suit la même couleur d’un cliché à l’autre.</p></div>
-      </li><li>
-        <span class="cell catalog-cell" data-gate="A" data-portal-side="east" aria-hidden="true"><span class="portal-marker" data-gate="A" data-side="east">A</span></span>
-        <div><h3>Portail</h3><p>Le trait coloré indique sur quel bord s’ouvre le portail. Depuis cette case, un jeton peut rejoindre la case de même lettre en un pas.</p></div>
-      </li><li>
-        <span class="cell catalog-cell" data-anchor aria-hidden="true"><span class="feature-marker anchor-marker">⚓︎</span></span>
-        <div><h3>Ancre</h3><p>Un jeton sur une ancre bleue garde sa case au cliché suivant. Une ancre sans pointillés peut rester vide.</p></div>
-      </li><li>
-        <span class="cell catalog-cell" data-fire aria-hidden="true"><span class="feature-marker fire-marker"></span></span>
-        <div><h3>Case en feu</h3><p>La même case doit rester vide au cliché suivant, même si elle est vide sur le cliché où elle brûle.</p></div>
-      </li><li>
-        <span class="cell catalog-cell" data-fragile aria-hidden="true"><span class="feature-marker fragile-marker"></span></span>
-        <div><h3>Case fragile</h3><p>Une case fissurée peut rester vide ou accueillir un jeton sur un seul cliché. Une fois occupée, elle doit rester vide sur tous les suivants, quelle que soit la couleur du jeton.</p></div>
-      </li>
+          <div class="catalog-symbols" aria-hidden="true">
+            <span class="mechanic-icon" data-mechanic="single-step" style="--mechanic-ink:#b9c3d5" title="Déplacement simple" aria-label="Déplacement simple" role="img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18M3 12h18M9 6l3-3 3 3m-6 12 3 3 3-3M6 9l-3 3 3 3m12-6 3 3-3 3"/></svg></span>
+            
+          </div>
+          <div><h3>Déplacement simple</h3><p>Entre deux clichés, un jeton se déplace d’une case horizontalement ou verticalement.</p></div>
+        </li><li>
+          <div class="catalog-symbols" aria-hidden="true">
+            <span class="mechanic-icon" data-mechanic="one-per-row" style="--mechanic-ink:#b9c3d5" title="Un jeton par rangée" aria-label="Un jeton par rangée" role="img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 9.3h16M4 14.7h16"/></svg></span>
+            
+          </div>
+          <div><h3>Un jeton par rangée</h3><p>Une rangée accueille au plus un jeton. Si la grille compte autant de rangées que de jetons, chacune en accueille exactement un.</p></div>
+        </li><li>
+          <div class="catalog-symbols" aria-hidden="true">
+            <span class="mechanic-icon" data-mechanic="one-per-column" style="--mechanic-ink:#b9c3d5" title="Un jeton par colonne" aria-label="Un jeton par colonne" role="img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M9.3 4v16M14.7 4v16"/></svg></span>
+            
+          </div>
+          <div><h3>Un jeton par colonne</h3><p>Une colonne accueille au plus un jeton. Si la grille compte autant de colonnes que de jetons, chacune en accueille exactement un.</p></div>
+        </li><li>
+          <div class="catalog-symbols" aria-hidden="true">
+            <span class="mechanic-icon" data-mechanic="one-per-color" style="--mechanic-ink:#b9c3d5" title="Unicité des couleurs" aria-label="Unicité des couleurs" role="img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 11.6a8.6 8.6 0 1 0-8.6 9c1.5 0 2.2-1.1 1.5-2.4-.7-1 .2-2.4 1.4-2.4h2.3c2.1 0 3.4-1.9 3.4-4.2Z"/><circle cx="7.2" cy="12.4" r="1" fill="currentColor" stroke="none"/><circle cx="9.5" cy="7.6" r="1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="7.7" r="1" fill="currentColor" stroke="none"/><circle cx="17.3" cy="11.3" r="1" fill="currentColor" stroke="none"/></svg></span>
+            
+          </div>
+          <div><h3>Unicité des couleurs</h3><p>Chaque couleur apparaît une seule fois par cliché.</p></div>
+        </li><li>
+          <div class="catalog-symbols" aria-hidden="true">
+            <span class="mechanic-icon" data-mechanic="route" style="--mechanic-ink:#f7bd83" title="Trajectoires imposées" aria-label="Trajectoires imposées" role="img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 18h7V6h7m-3-3 3 3-3 3"/><circle cx="4" cy="18" r="1.5"/></svg></span>
+            
+          </div>
+          <div><h3>Trajectoires imposées</h3><p>Certains jetons suivent une forme de trajet ou une direction précise. Le détail figure sous le jeton dans la palette.</p></div>
+        </li><li>
+          <div class="catalog-symbols" aria-hidden="true">
+            <span class="mechanic-icon" data-mechanic="occupied" style="--mechanic-ink:#92d9d3" title="Case occupée" aria-label="Case occupée" role="img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="2" stroke-dasharray="2 2.5"/><circle cx="12" cy="12" r="2.8"/></svg></span>
+            <span class="cell catalog-cell" data-marker="occupied"></span>
+          </div>
+          <div><h3>Case occupée</h3><p>Les pointillés indiquent la présence d’un jeton sur ce cliché.</p></div>
+        </li><li>
+          <div class="catalog-symbols" aria-hidden="true">
+            <span class="mechanic-icon" data-mechanic="tracer" style="--mechanic-ink:#c5afff" title="Badges numérotés" aria-label="Badges numérotés" role="img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="m10 9 2-1.8v9.6m-2 0h4"/></svg></span>
+            <span class="cell catalog-cell" data-marker="tracer"><span class="tracer-marker">1</span></span>
+          </div>
+          <div><h3>Badges numérotés</h3><p>La case pointillée est occupée. Un même numéro suit la même couleur d’un cliché à l’autre.</p></div>
+        </li><li>
+          <div class="catalog-symbols" aria-hidden="true">
+            <span class="mechanic-icon" data-mechanic="unreadable" style="--mechanic-ink:#a6aed5" title="Photo illisible" aria-label="Photo illisible" role="img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 5h9a2 2 0 0 1 2 2v9m-4.5 3H5a2 2 0 0 1-2-2V7l.5-1.5m-.5-2.5 18 18"/><path d="m4 15 3-3 3.5 3.5"/></svg></span>
+            
+          </div>
+          <div><h3>Photo illisible</h3><p>Reconstitue le cliché du milieu en suivant les déplacements depuis les clichés voisins.</p></div>
+        </li><li>
+          <div class="catalog-symbols" aria-hidden="true">
+            <span class="mechanic-icon" data-mechanic="portal" style="--mechanic-ink:#80e69d" title="Portail" aria-label="Portail" role="img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V11a8 8 0 0 1 16 0v9m-12 0v-9a4 4 0 0 1 8 0v9M2 20h4m12 0h4"/></svg></span>
+            <span class="cell catalog-cell" data-gate="A" data-portal-side="east"><span class="portal-marker" data-gate="A" data-side="east">A</span></span>
+          </div>
+          <div><h3>Portail</h3><p>Le trait coloré indique sur quel bord s’ouvre le portail. Depuis cette case, un jeton peut rejoindre la case de même lettre en un pas.</p></div>
+        </li><li>
+          <div class="catalog-symbols" aria-hidden="true">
+            <span class="mechanic-icon" data-mechanic="anchor" style="--mechanic-ink:#8fcfff" title="Ancre" aria-label="Ancre" role="img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="5.5" r="2.5"/><path d="M12 8v13M8 11h8M3 15v2a9 6 0 0 0 18 0v-2m-18 0 3 2m15-2-3 2"/></svg></span>
+            <span class="cell catalog-cell" data-anchor><span class="feature-marker anchor-marker">⚓︎</span></span>
+          </div>
+          <div><h3>Ancre</h3><p>Un jeton sur une ancre bleue garde sa case au cliché suivant. Une ancre sans pointillés peut rester vide.</p></div>
+        </li><li>
+          <div class="catalog-symbols" aria-hidden="true">
+            <span class="mechanic-icon" data-mechanic="fire" style="--mechanic-ink:#ff8992" title="Case en feu" aria-label="Case en feu" role="img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2.8c1 4.1-1.6 5.3-2.1 8.1-1.3-.9-1.8-2.1-1.7-3.2-3.1 2.6-4.9 5-4.9 8a7.7 7.7 0 0 0 15.4 0c0-4-2.8-7.6-6.7-12.9Z"/><path d="M10 21c-1.4-1.3-1.8-3.4-.2-5.3l2.2-2.8c.5 1.8 1.1 2.3 2.2 3.5 1.2 1.4.6 3.6-.4 4.5"/></svg></span>
+            <span class="cell catalog-cell" data-fire><span class="feature-marker fire-marker"></span></span>
+          </div>
+          <div><h3>Case en feu</h3><p>La même case doit rester vide au cliché suivant, même si elle est vide sur le cliché où elle brûle.</p></div>
+        </li><li>
+          <div class="catalog-symbols" aria-hidden="true">
+            <span class="mechanic-icon" data-mechanic="fragile" style="--mechanic-ink:#dcad88" title="Case fragile" aria-label="Case fragile" role="img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="m13 4-3 6 4 2-3 5 1 3.5M10 10l-6-1m10 3 6.5 1"/></svg></span>
+            <span class="cell catalog-cell" data-fragile><span class="feature-marker fragile-marker"></span></span>
+          </div>
+          <div><h3>Case fragile</h3><p>Une case fissurée peut rester vide ou accueillir un jeton sur un seul cliché. Une fois occupée, elle doit rester vide sur tous les suivants, quelle que soit la couleur du jeton.</p></div>
+        </li><li>
+          <div class="catalog-symbols" aria-hidden="true">
+            <span class="mechanic-icon" data-mechanic="space" style="--mechanic-ink:#d0e0f6" title="Rangées ou colonnes libres" aria-label="Rangées ou colonnes libres" role="img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h16v16H4zm0 5.3h16M9.3 4v16m5.4-16v16M4 14.7h16"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>
+            
+          </div>
+          <div><h3>Rangées ou colonnes libres</h3><p>La grille a plus de rangées ou de colonnes que de jetons. Certaines restent vides sur chaque cliché.</p></div>
+        </li><li>
+          <div class="catalog-symbols" aria-hidden="true">
+            <span class="mechanic-icon" data-mechanic="chronology" style="--mechanic-ink:#f8de81" title="Ordre des clichés" aria-label="Ordre des clichés" role="img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12M6 21h12M7 3v3c0 3 1.5 4 5 6-3.5 2-5 3-5 6v3m10-18v3c0 3-1.5 4-5 6 3.5 2 5 3 5 6v3M9 8h6m-5 10 2-2 2 2"/></svg></span>
+            
+          </div>
+          <div><h3>Ordre des clichés</h3><p>Compare les jetons et replace les clichés du plus ancien au plus récent.</p></div>
+        </li><li>
+          <div class="catalog-symbols" aria-hidden="true">
+            <span class="mechanic-icon" data-mechanic="jump" style="--mechanic-ink:#d9ee8c" title="Saut" aria-label="Saut" role="img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 14C7 4 17 4 20 14m-5-2 5 2 2-4"/><circle cx="4" cy="19" r="1.6"/><path d="M10 19h4"/><circle cx="20" cy="19" r="1.6"/></svg></span>
+            
+          </div>
+          <div><h3>Saut</h3><p>Saute sur la même rangée ou colonne. La case survolée est ignorée et la case d’arrivée doit respecter les règles de la grille. Le saut se fait hors portail.</p></div>
+        </li><li>
+          <div class="catalog-symbols" aria-hidden="true">
+            <span class="mechanic-icon" data-mechanic="resonance" style="--mechanic-ink:#f0a6e2" title="Résonance" aria-label="Résonance" role="img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 8h16m-4-4 4 4-4 4M3.5 16h16m-4-4 4 4-4 4"/></svg></span>
+            
+          </div>
+          <div><h3>Résonance</h3><p>Les deux jetons avancent dans la même direction à chaque transition.</p></div>
+        </li><li>
+          <div class="catalog-symbols" aria-hidden="true">
+            <span class="mechanic-icon" data-mechanic="dissonance" style="--mechanic-ink:#ffabc5" title="Dissonance" aria-label="Dissonance" role="img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 8h16m-4-4 4 4-4 4M20.5 16h-16m4-4-4 4 4 4"/></svg></span>
+            
+          </div>
+          <div><h3>Dissonance</h3><p>Les deux jetons avancent dans des directions opposées à chaque transition (haut et bas, ou gauche et droite).</p></div>
+        </li>
     </ol>
       <form class="dialog-footer" method="dialog"><button class="button button-primary">Fermer</button></form>
     </div>
@@ -167,13 +268,14 @@
     <span>tableaux complétés</span>
   </p>
       <p class="world-total world-total-achievements" aria-atomic="true">
-        <strong data-achievement-count>0/28</strong>
+        <strong data-achievement-count>0/36</strong>
         <span>succès obtenus</span>
       </p>
     </div>
-    <button class="button button-outline" id="open-progress-share" type="button" aria-haspopup="dialog">
-      Partager
-    </button>
+    <div class="achievement-actions">
+      <button class="button button-outline" type="button" data-open-dialog="backup" aria-haspopup="dialog">Sauvegarde locale</button>
+      <button class="button button-outline" id="open-progress-share" type="button" aria-haspopup="dialog">Partager</button>
+    </div>
   </div>
   <div class="achievement-collection" data-achievement-list></div>
       <form class="dialog-footer" method="dialog"><button class="button button-primary">Fermer</button></form>
@@ -287,12 +389,65 @@
     </fieldset>
     <section class="settings-group" aria-labelledby="progress-title">
       <h3 id="progress-title">Progression</h3>
+      <button class="button button-outline settings-backup" id="open-backup" type="button" aria-haspopup="dialog">Sauvegarde locale</button>
       <p id="reset-progress-help">Maintiens le bouton 3 secondes pour effacer tes niveaux résolus, tes parties en cours et tes succès sur ce navigateur.</p>
       <button class="button button-outline reset-progress" type="button" data-reset-progress aria-describedby="reset-progress-help">
         <span>Réinitialiser la progression</span>
       </button>
       <p data-reset-progress-status role="status" hidden></p>
     </section>
+      <form class="dialog-footer" method="dialog"><button class="button button-primary">Fermer</button></form>
+    </div>
+  </dialog>
+  <dialog id="backup-dialog" aria-labelledby="backup-title">
+    <div class="dialog-body">
+      <header class="dialog-heading">
+        <h2 id="backup-title">Sauvegarde locale</h2>
+        <form method="dialog"><button class="close-button" aria-label="Fermer">×</button></form>
+      </header>
+      <div class="backup-layout">
+    <p class="backup-help">Transfère tes niveaux, succès, parties en cours, annotations et réglages avec un fichier ou un code. Tout se passe dans ton navigateur.</p>
+    <div class="backup-actions">
+      <button class="button button-outline" type="button" data-backup-export>Exporter le fichier .dotstep</button>
+      <button class="button button-outline" type="button" data-backup-file>Importer un fichier</button>
+      <input type="file" accept=".dotstep,application/json" data-backup-file-input hidden>
+    </div>
+    <details class="backup-code" data-backup-code>
+      <summary>Code de sauvegarde</summary>
+      <label for="backup-code-value">Colle un code ici ou copie ta sauvegarde</label>
+      <textarea id="backup-code-value" data-backup-text rows="3" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <div class="backup-actions">
+        <button class="button button-outline" type="button" data-backup-copy>Copier mon code</button>
+        <button class="button button-outline" type="button" data-backup-read>Lire le code</button>
+      </div>
+    </details>
+    <section class="backup-review" data-backup-review aria-labelledby="backup-review-title" hidden>
+      <h3 id="backup-review-title">Sauvegarde à importer</h3>
+      <p class="backup-help" data-backup-counts></p>
+      <fieldset class="backup-mode">
+        <legend>Comment importer la sauvegarde ?</legend>
+        <label class="settings-choice">
+          <input type="radio" name="backup-mode" value="merge" checked>
+          <span><strong>Fusionner</strong><small>Cumule les réussites. En cas de conflit, garde tes réglages, tes parties en cours et tes repères locaux.</small></span>
+        </label><label class="settings-choice">
+          <input type="radio" name="backup-mode" value="replace">
+          <span><strong>Remplacer</strong><small>Adopte la progression et les réglages de la sauvegarde.</small></span>
+        </label>
+      </fieldset>
+      <div class="backup-actions">
+        <button class="button button-primary" type="button" data-backup-apply>Importer la sauvegarde</button>
+        <button class="button button-outline" type="button" data-backup-cancel>Annuler</button>
+      </div>
+    </section>
+    <section class="backup-undo" data-backup-undo-area hidden>
+      <button class="text-button" type="button" data-backup-undo aria-expanded="false" aria-controls="backup-undo-confirm">Annuler la dernière importation</button>
+      <div id="backup-undo-confirm" hidden>
+        <p class="backup-help">La progression et les réglages d’avant l’importation seront rétablis. Les changements effectués depuis seront effacés.</p>
+        <button class="button button-outline" type="button" data-backup-revert>Rétablir la sauvegarde précédente</button>
+      </div>
+    </section>
+    <p class="backup-status" data-backup-status role="status" hidden></p>
+  </div>
       <form class="dialog-footer" method="dialog"><button class="button button-primary">Fermer</button></form>
     </div>
   </dialog>
